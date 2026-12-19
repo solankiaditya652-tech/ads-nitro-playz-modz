@@ -1899,6 +1899,18 @@ window.SITE = {
 
 window.MODS = [
   {
+    name: "IBD3D RGS Menu",
+    category: "IBD3D RGS Menu",
+    format: "DRIVE",
+    colors: ["#1a1207", "#f0a52b"],
+    note: "Poora RGS Menu pack ek hi Drive folder mein. Open folder dabao, Google Drive khulega — wahan se sab files download kar lo.",
+    tags: ["ibd3d", "rgs", "menu", "drive", "folder", "pack"],
+    file: "https://drive.google.com/drive/folders/12ZRrze1-sxtf-C4DtOoS0iunlfZF2UR9",
+    cta: "Open folder",
+    image: "files/ibd3d-rgs-menu.jpg",
+    new: true
+  },
+  {
     name: "Neon Drift Car Pack",
     code: "ADS-NTR-4821",
     category: "Vehicles",
@@ -2227,7 +2239,7 @@ window.SURPRISE = {
     if (mod.file) {
       dl.href = mod.file;
       dl.hidden = false;
-      dl.textContent = "Download" + (mod.size ? " · " + mod.size : "");
+      dl.textContent = mod.cta || ("Download" + (mod.size ? " · " + mod.size : ""));
       if (!/^https?:/i.test(mod.file)) dl.setAttribute("download", "");
       else dl.removeAttribute("download");
     } else {
@@ -2447,8 +2459,9 @@ window.SURPRISE = {
         dl.setAttribute("download", "");
       }
       dl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg><span></span>';
-      dl.querySelector("span").textContent = "Download" + (mod.size ? " · " + mod.size : "");
-      dl.setAttribute("aria-label", "Download " + mod.name);
+      dl.querySelector("span").textContent =
+        mod.cta || ("Download" + (mod.size ? " · " + mod.size : ""));
+      dl.setAttribute("aria-label", (mod.cta ? mod.cta + ": " : "Download ") + mod.name);
       actions.appendChild(dl);
     }
 
