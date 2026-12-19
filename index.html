@@ -1459,10 +1459,10 @@ body.no-scroll { overflow: hidden; }
     1. Brand name   -> search for "ADS Nitro Playz"
     2. WhatsApp     -> the `whatsapp:` line in the SITE block below
     3. Mods         -> the MODS list below (copy a block, change the values)
-    4. Previews     -> add `image: "files/photo.jpg"` (card artwork) and
-                      `images: ["files/1.jpg", "files/2.jpg"]` (gallery) to a mod.
-    5. Downloads    -> add `file: "files/your-file.glb"` to a mod (and a `size`),
-                      then put the real file in the files/ folder next to this
+    4. Previews     -> add `image: "modModels/photo.jpg"` (card artwork) and
+                      `images: ["modModels/1.jpg", "modModels/2.jpg"]` (gallery) to a mod.
+    5. Downloads    -> add `file: "modModels/your-file.glb"` to a mod (and a `size`),
+                      then put the real file in the modModels/ folder next to this
                       page. A mod can have a code, a file, or both. A full
                       https link works too (Google Drive, Dropbox, etc.).
     6. Day-7 reward -> the SURPRISE block below
@@ -1866,7 +1866,7 @@ Use: personal / public build</div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> <span data-site-name>ADS Nitro Playz</span>. Mods are shared for personal use. Sample catalogue — edit the <code>MODS</code> list in this file, and drop download files into the <code>files/</code> folder.</span>
+      <span>© <span data-year>2026</span> <span data-site-name>ADS Nitro Playz</span>. Mods are shared for personal use. Sample catalogue — edit the <code>MODS</code> list in this file, and drop download files into the <code>modModels/</code> folder.</span>
       <span class="stamp" data-build>v1.5 · build 2026-12-19</span>
     </div>
   </div>
@@ -1905,7 +1905,7 @@ window.MODS = [
     colors: ["#2a2118", "#7a6238"],
     note: "Gaon ka poora map — ghar, galiyan aur khet. Bada file, isliye Wi-Fi par download karna.",
     tags: ["village", "map", "itamod", "ita", "gaon"],
-    file: "files/ADS_Village_Map.itamod",
+    file: "modModels/ADS_Village_Map.itamod",
     size: "11.1 MB",
     new: true
   },
@@ -1916,7 +1916,7 @@ window.MODS = [
     colors: ["#0f1b3d", "#2f5a8f"],
     note: "Neon gaming room — setups, lights aur seating ke saath. Screenshot lene ke liye perfect.",
     tags: ["gaming", "room", "map", "itamod", "nexus"],
-    file: "files/Nexus_Gaming_Room.itamod",
+    file: "modModels/Nexus_Gaming_Room.itamod",
     size: "5.2 MB",
     new: true
   },
@@ -1927,7 +1927,7 @@ window.MODS = [
     colors: ["#3b2a1c", "#a5793f"],
     note: "Container se bana ghar — do floor, terrace aur storage. Chhota aur halka mod.",
     tags: ["container", "house", "map", "itamod", "home"],
-    file: "files/Container_House.itamod",
+    file: "modModels/Container_House.itamod",
     size: "4.7 MB",
     new: true
   },
@@ -1940,7 +1940,7 @@ window.MODS = [
     tags: ["ibd3d", "rgs", "menu", "drive", "folder", "pack"],
     file: "https://drive.google.com/drive/folders/12ZRrze1-sxtf-C4DtOoS0iunlfZF2UR9",
     cta: "Open folder",
-    image: "files/ibd3d-rgs-menu.jpg",
+    image: "modModels/ibd3d-rgs-menu.jpg",
     new: true
   },
   {
@@ -1952,7 +1952,7 @@ window.MODS = [
     note: "8 low-poly drift cars with working lights and a swappable livery texture.",
     tags: ["car", "racing", "lowpoly", "drift"],
     // optional download — relative path inside files/, or a full https link
-    file: "files/sample-mod.glb",
+    file: "modModels/sample-mod.glb",
     size: "764 B"
   },
   {
@@ -2063,13 +2063,13 @@ window.MODS = [
     note: "Stone maze map with a start gate, a finish line and a ring of gift boxes. Preview screenshots included.",
     tags: ["maze", "map", "itamod", "ita", "stone"],
     new: true,
-    file: "files/Unique_Stone_Maze.itamod",
+    file: "modModels/Unique_Stone_Maze.itamod",
     size: "4.9 MB",
-    image: "files/unique-stone-maze-1.jpg",
+    image: "modModels/unique-stone-maze-1.jpg",
     images: [
-      "files/unique-stone-maze-1.jpg",
-      "files/unique-stone-maze-2.jpg",
-      "files/unique-stone-maze-3.jpg"
+      "modModels/unique-stone-maze-1.jpg",
+      "modModels/unique-stone-maze-2.jpg",
+      "modModels/unique-stone-maze-3.jpg"
     ]
   },
   {
@@ -2081,7 +2081,7 @@ window.MODS = [
     tags: ["guide", "pdf", "help", "install"],
     new: true,
     // no "code" field — this card is download-only
-    file: "files/mod-install-guide.pdf",
+    file: "modModels/mod-install-guide.pdf",
     size: "2 KB"
   }
 ];

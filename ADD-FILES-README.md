@@ -4,18 +4,18 @@ Folder aisa dikhna chahiye:
 
 ```
 index.html      <- poori site, ek hi file
-files/                    <- saari download files yahan
+modModels/                    <- saari download files yahan
   README.txt
   sample-mod.glb
   mod-install-guide.pdf
 ```
 
-`index.html` ko akela mat uthana — `files/` folder uske saath hi rahega,
+`index.html` ko akela mat uthana — `modModels/` folder uske saath hi rahega,
 warna download buttons 404 denge.
 
 ## 1. Nayi file daalo
 
-Apni file `files/` folder mein copy karo, aur naam simple rakho:
+Apni file `modModels/` folder mein copy karo, aur naam simple rakho:
 
 - `neon-cars.glb`  (theek)
 - `neon cars final(2).glb`  (mat rakho — space aur bracket se link toot ta hai)
@@ -36,7 +36,7 @@ badlo:
   colors: ["#6b3ef5", "#5ec8ff"],
   note: "Ek line ka description.",
   tags: ["car", "drift"],
-  file: "files/neon-cars.glb",       // download file ka path
+  file: "modModels/neon-cars.glb",       // download file ka path
   size: "2.4 MB"                     // button par dikhega
 }
 ```
@@ -48,11 +48,11 @@ Bas. Save karo, page refresh karo — card par **Download** button aa jayega.
 Har mod par preview photo aur share button lag sakta hai:
 
 ```js
-  image: "files/maze-1.jpg",     // card par dikhne wali photo
+  image: "modModels/maze-1.jpg",     // card par dikhne wali photo
   images: [                      // poora gallery (lightbox mein khulta hai)
-    "files/maze-1.jpg",
-    "files/maze-2.jpg",
-    "files/maze-3.jpg"
+    "modModels/maze-1.jpg",
+    "modModels/maze-2.jpg",
+    "modModels/maze-3.jpg"
   ]
 ```
 
@@ -92,9 +92,9 @@ naam/format par chalti hai.
 ## Host karne se pehle
 
 1. `SITE` block mein apna WhatsApp channel link daalo.
-2. `files/` ke sample files hata do (ya apni rakh lo).
+2. `modModels/` ke sample files hata do (ya apni rakh lo).
 3. Poora folder upload karo — GitHub Pages, Netlify, ya cPanel `public_html`.
-4. `files/` folder ko bhi upload karna mat bhoolna.
+4. `modModels/` folder ko bhi upload karna mat bhoolna.
 
 ## Dhyaan rakho
 
