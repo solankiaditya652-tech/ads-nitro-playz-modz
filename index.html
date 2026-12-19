@@ -2313,16 +2313,15 @@ window.SURPRISE = {
     var slug = mod.slug || slugify(mod.name);
     var base = location.origin && location.origin !== "null" ? location.origin + location.pathname : location.href.split("#")[0];
 
-    // share the real file link when there is one, so it ends in .itamod / .glb / .pdf
-    var url;
-    if (mod.file) {
+    // only .itamod files are shared as a direct file link; everything else
+    // shares the mod card on the site
+    var url = base + "#/mod/" + slug;
+    if (mod.file && /\.itamod$/i.test(mod.file)) {
       try {
         url = new URL(mod.file, location.href).href;
       } catch (err) {
         url = mod.file;
       }
-    } else {
-      url = base + "#/mod/" + slug;
     }
     var payload = {
       title: mod.name + " — ADS Nitro Playz",
