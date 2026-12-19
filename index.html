@@ -639,6 +639,66 @@ button { font: inherit; }
   to { opacity: 1; transform: none; }
 }
 
+/* --- follow strip -------------------------------------------------------- */
+.follow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 16px 12px 14px;
+  box-shadow: var(--shadow);
+  margin-top: 6px;
+}
+.follow-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.follow-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex: none;
+  background-image: var(--logo, none);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.5), 0 0 0 4px rgba(201, 162, 39, 0.09);
+}
+.follow-id strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.follow-id span {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.follow-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.follow-actions .btn { padding: 11px 18px; font-size: 0.86rem; border-radius: 12px; }
+
+@media (max-width: 620px) {
+  .follow-strip { border-radius: 22px; }
+  .follow-actions { width: 100%; }
+  .follow-actions .btn { flex: 1; }
+}
+
 /* --- mods toolbar -------------------------------------------------------- */
 .toolbar {
   display: flex;
@@ -706,6 +766,24 @@ button { font: inherit; }
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
 }
 .chip:hover { transform: translateY(-1px); border-color: var(--line-strong); color: var(--ink); }
+.chips-type {
+  margin-top: -14px;
+  margin-bottom: 28px;
+}
+.chip-type {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--ink-3);
+}
+.chip-type[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border-color: rgba(201, 162, 39, 0.55);
+  color: var(--gold-ink);
+}
 .chip[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
@@ -759,6 +837,21 @@ button { font: inherit; }
     radial-gradient(circle at 78% 16%, rgba(255, 255, 255, 0.5), transparent 55%),
     radial-gradient(circle at 10% 92%, rgba(255, 255, 255, 0.22), transparent 52%);
   z-index: -1;
+}
+.mod-new {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: linear-gradient(180deg, #f6e2ad, #d9b955);
+  color: #2a2107;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 5px 9px;
+  border-radius: 7px;
+  box-shadow: 0 2px 0 #8a6c14, 0 6px 14px -8px rgba(10, 16, 36, 0.6);
 }
 .mod-format {
   position: absolute;
@@ -1394,6 +1487,7 @@ body.no-scroll { overflow: hidden; }
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#/home" data-route="home">Home</a>
       <a href="#/mods" data-route="mods">Mods</a>
+      <a href="#/how" data-route="how">How to use</a>
       <a href="#/request" data-route="request">Request a Mod</a>
       <a href="#/privacy" data-route="privacy">Privacy</a>
     </nav>
@@ -1468,6 +1562,28 @@ body.no-scroll { overflow: hidden; }
       </div>
     </section>
 
+    <section class="wrap" style="padding-top:8px">
+      <div class="follow-strip reveal">
+        <div class="follow-id">
+          <span class="follow-logo" aria-hidden="true"></span>
+          <div>
+            <strong>By ADS Nitro Playz</strong>
+            <span>New mods every week</span>
+          </div>
+        </div>
+        <div class="follow-actions">
+          <a class="btn btn-accent btn-sm" href="#" data-youtube target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16.9 4.1 12 4.1 12 4.1s-4.9 0-6.7.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S2.2 8.8 2.2 10.5v1.6c0 1.6.2 3.3.2 3.3s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.2 6.6.2 6.6.2s4.9 0 6.7-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3ZM9.9 14.6V8.9l6.1 2.9-6.1 2.8Z"/></svg>
+            Subscribe
+          </a>
+          <a class="btn btn-primary btn-sm" href="#" data-whatsapp target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.93-4.4-.15-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap" id="streak" aria-labelledby="streak-title">
       <div class="streak-card">
         <div>
@@ -1509,6 +1625,7 @@ body.no-scroll { overflow: hidden; }
       </div>
 
       <div class="chips" id="mod-chips" role="group" aria-label="Filter by category"></div>
+      <div class="chips chips-type" id="type-chips" role="group" aria-label="Filter by file type"></div>
 
       <div class="mod-grid" id="mod-grid"></div>
 
@@ -1549,6 +1666,51 @@ body.no-scroll { overflow: hidden; }
           <p>Tell us the game, the character or the file type. Requests go straight to our WhatsApp channel and most land in the next drop.</p>
         </div>
         <a class="btn btn-accent" href="#/request">Request a mod</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================== VIEW: HOW TO USE ======================== -->
+  <div class="view" id="view-how" hidden>
+
+    <section class="wrap page-head">
+      <span class="eyebrow"><span class="dot"></span>Ten seconds, start to finish</span>
+      <h1>How to use</h1>
+      <p>Copy the code or grab the file, drop it into your game, restart. Yahan sab kuch step by step hai — pehli baar ho to neeche ke tips bhi padh lena.</p>
+    </section>
+
+    <section class="wrap section" style="padding-top:30px">
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Find your mod</h3>
+          <p>Category chips se game ya type chuno, phir file type (GLB, FBX, ITAMOD, PDF) se filter karo. Search box se naam se bhi dhoondh sakte ho.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Copy the code or download</h3>
+          <p>Jis mod par code hai, uspar <strong>Copy</strong> dabao. Jispar file hai, <strong>Download</strong> dabao — file seedha tumhare device par aayegi.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Load it in game</h3>
+          <p>Code ko mod loader ke field mein paste karo, ya file ko import karo. Game ko restart karna zaroori hai, warna asset load nahi hota.</p>
+        </div>
+      </div>
+
+      <div class="prose-card reveal" style="margin-top:22px">
+        <h2>Before you install</h2>
+        <ul>
+          <li>Game files ka backup pehle le lo — ek galat file save ko bhi kharab kar sakti hai.</li>
+          <li>Har download ko apne antivirus se scan karo.</li>
+          <li>Mods personal use ke liye hain. Kisi aur ke banaye mod ko bech ke paisa mat banao.</li>
+          <li>Kuch mods sirf ek game version par chalte hain — mod card par format aur note padh lena.</li>
+        </ul>
+
+        <h2>Kuch nahi mila?</h2>
+        <p>Request page se apna mod maang lo — game ka naam, version aur file type likh dena. Naye codes har hafte add hote hain.</p>
+        <p><a href="#/request">Request a mod</a> &nbsp;·&nbsp; <a href="#" data-whatsapp target="_blank" rel="noopener">WhatsApp channel</a> &nbsp;·&nbsp; <a href="#" data-youtube target="_blank" rel="noopener">YouTube</a></p>
       </div>
     </section>
 
@@ -1685,6 +1847,7 @@ Use: personal / public build</div>
         <h4>Site</h4>
         <a href="#/home">Home</a>
         <a href="#/mods">Mods</a>
+        <a href="#/how">How to use</a>
         <a href="#/request">Request a mod</a>
         <a href="#/privacy">Privacy policy</a>
       </div>
@@ -1704,7 +1867,7 @@ Use: personal / public build</div>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> <span data-site-name>ADS Nitro Playz</span>. Mods are shared for personal use. Sample catalogue — edit the <code>MODS</code> list in this file, and drop download files into the <code>files/</code> folder.</span>
-      <span class="stamp" data-build>v1.4 · build 2026-12-19</span>
+      <span class="stamp" data-build>v1.5 · build 2026-12-19</span>
     </div>
   </div>
 </footer>
@@ -1835,7 +1998,8 @@ window.MODS = [
     format: "GLB",
     colors: ["#12233a", "#3d5f7a"],
     note: "Vending machines, cables, holo-signs and bins — 35 pieces, shared atlas.",
-    tags: ["props", "cyberpunk", "environment"]
+    tags: ["props", "cyberpunk", "environment"],
+    new: true,
   },
   {
     name: "Anime Emote Rig",
@@ -1853,6 +2017,7 @@ window.MODS = [
     colors: ["#0f1b3d", "#8a6d1f"],
     note: "Stone maze map with a start gate, a finish line and a ring of gift boxes. Preview screenshots included.",
     tags: ["maze", "map", "itamod", "ita", "stone"],
+    new: true,
     file: "files/Unique_Stone_Maze.itamod",
     size: "4.9 MB",
     image: "files/unique-stone-maze-1.jpg",
@@ -1869,6 +2034,7 @@ window.MODS = [
     colors: ["#0f1b3d", "#c9a227"],
     note: "One-page walkthrough: copy the code, paste it in your loader, restart, play.",
     tags: ["guide", "pdf", "help", "install"],
+    new: true,
     // no "code" field — this card is download-only
     file: "files/mod-install-guide.pdf",
     size: "2 KB"
@@ -1918,7 +2084,7 @@ window.SURPRISE = {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
   }
 
-  var BUILD = "v1.4 · build 2026-12-19";
+  var BUILD = "v1.5 · build 2026-12-19";
   var STREAK_KEY = "adsnitro.streak.v1";
 
   /* ------------------------------------------------------------------ utils */
@@ -2182,6 +2348,7 @@ window.SURPRISE = {
     var article = document.createElement("article");
     article.className = "mod-card reveal";
     article.dataset.category = mod.category || "Other";
+    article.dataset.format = (mod.format || "").toUpperCase();
     article.dataset.search = [mod.name, mod.category, mod.format, mod.note, mod.file]
       .concat(mod.tags || [])
       .join(" ")
@@ -2206,12 +2373,20 @@ window.SURPRISE = {
       zoom.type = "button";
       zoom.className = "art-zoom";
       zoom.dataset.slug = slug;
-      zoom.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span>Preview' +
-        (gallery.length > 1 ? " · " + gallery.length : "") + "</span>";
+      zoom.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span></span>';
+      zoom.querySelector("span").textContent =
+        gallery.length + (gallery.length === 1 ? " photo" : " photos");
       zoom.setAttribute("aria-label", "Preview images of " + mod.name);
       art.appendChild(zoom);
     } else {
       art.setAttribute("aria-hidden", "true");
+    }
+
+    if (mod.new) {
+      var fresh = document.createElement("span");
+      fresh.className = "mod-new";
+      fresh.textContent = "NEW";
+      art.appendChild(fresh);
     }
 
     var fmt = document.createElement("span");
@@ -2301,6 +2476,7 @@ window.SURPRISE = {
     var empty = $("#mod-empty");
     var countEl = $("#mod-count");
     var activeCategory = "All";
+    var activeType = "All";
 
     MODS.forEach(function (mod) { grid.appendChild(renderCard(mod)); });
     wireCopyButtons(grid);
@@ -2328,13 +2504,39 @@ window.SURPRISE = {
       chipsWrap.appendChild(chip);
     });
 
+    // second row: one chip per file type found in the data
+    var typeWrap = $("#type-chips");
+    if (typeWrap) {
+      var types = ["All"];
+      MODS.forEach(function (mod) {
+        var f = (mod.format || "").toUpperCase();
+        if (f && types.indexOf(f) === -1) types.push(f);
+      });
+      types.forEach(function (type) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip chip-type";
+        chip.textContent = type === "All" ? "All types" : type;
+        chip.setAttribute("aria-pressed", type === "All" ? "true" : "false");
+        chip.addEventListener("click", function () {
+          activeType = type;
+          $$(".chip", typeWrap).forEach(function (c) {
+            c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+          });
+          applyFilters();
+        });
+        typeWrap.appendChild(chip);
+      });
+    }
+
     function applyFilters() {
       var term = (searchInput && searchInput.value || "").trim().toLowerCase();
       var shown = 0;
       $$(".mod-card", grid).forEach(function (card) {
         var matchesCat = activeCategory === "All" || card.dataset.category === activeCategory;
+        var matchesType = activeType === "All" || card.dataset.format === activeType;
         var matchesTerm = !term || card.dataset.search.indexOf(term) !== -1;
-        var visible = matchesCat && matchesTerm;
+        var visible = matchesCat && matchesType && matchesTerm;
         card.hidden = !visible;
         if (visible) {
           shown += 1;
@@ -2546,9 +2748,10 @@ window.SURPRISE = {
 
   /* -------------------------------------------------------------- one-page router */
   (function () {
-    var VIEWS = { home: "view-home", request: "view-request", privacy: "view-privacy" };
+    var VIEWS = { home: "view-home", how: "view-how", request: "view-request", privacy: "view-privacy" };
     var TITLES = {
       home: "ADS Nitro Playz — Free Game Mods, GLB & FBX",
+      how: "How to Use — ADS Nitro Playz",
       request: "Request a Mod — ADS Nitro Playz",
       privacy: "Privacy Policy — ADS Nitro Playz"
     };
