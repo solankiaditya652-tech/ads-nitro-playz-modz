@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADS Nitro Playz — Free Game Mods, GLB &amp; FBX</title>
+<meta name="description" content="Free game mods, GLB and FBX files. Pick a mod, tap copy, load it in game. New drops every week, no account needed.">
+<meta name="theme-color" content="#f7f3ff">
+<meta property="og:title" content="ADS Nitro Playz — Free Game Mods, GLB &amp; FBX">
+<meta property="og:description" content="Pick a mod. Tap copy. Load it in game.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22ADS%20Nitro%20Playz%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b3ef5%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%239b6bff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235ec8ff%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22url%28%23g%29%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M36%2012%2022%2036h9l-3%2016%2015-25h-9z%22%20fill%3D%22%23fff%22%2F%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   ADS NITRO PLAYZ — stylesheet
+   Modern, playful: soft lilac canvas, chunky rounded cards, one loud accent.
+   ========================================================================== */
+
+:root {
+  --ink: #150f2e;
+  --ink-2: #3d3560;
+  --ink-3: #6f679a;
+  --paper: #ffffff;
+  --bg: #f7f3ff;
+  --line: rgba(21, 15, 46, 0.09);
+
+  --violet: #6b3ef5;
+  --violet-soft: #ede6ff;
+  --lime: #c9f75e;
+  --lime-soft: #f2ffd6;
+  --coral: #ff6f61;
+  --coral-soft: #ffe7e4;
+  --sky: #5ec8ff;
+  --sun: #ffd166;
+
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow-sm: 0 1px 2px rgba(21, 15, 46, 0.06), 0 6px 16px -12px rgba(64, 32, 150, 0.35);
+  --shadow: 0 18px 40px -26px rgba(64, 32, 150, 0.55), 0 2px 6px rgba(21, 15, 46, 0.04);
+  --shadow-lg: 0 40px 80px -46px rgba(64, 32, 150, 0.7), 0 4px 10px rgba(21, 15, 46, 0.05);
+
+  --maxw: 1140px;
+  --pad: clamp(18px, 4vw, 32px);
+  --font-display: "Outfit", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+  font-weight: 800;
+}
+
+p { margin: 0; }
+img, svg { max-width: 100%; display: block; }
+a { color: var(--violet); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; text-decoration: none; }
+
+/* --- background blobs ---------------------------------------------------- */
+.blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blobs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+}
+.blobs span:nth-child(1) { width: 44vw; height: 44vw; background: #d8c9ff; top: -12vw; left: -8vw; }
+.blobs span:nth-child(2) { width: 34vw; height: 34vw; background: #d9ffa8; top: 26vh; right: -10vw; opacity: 0.45; }
+.blobs span:nth-child(3) { width: 30vw; height: 30vw; background: #ffd8d3; bottom: -8vw; left: 22vw; opacity: 0.4; }
+
+/* --- header -------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(247, 243, 255, 0.94);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.site-header.is-stuck {
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 30px -26px rgba(21, 15, 46, 0.6);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 74px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  margin-right: auto;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--violet), #9b6bff 60%, var(--sky));
+  box-shadow: 0 10px 20px -12px rgba(107, 62, 245, 0.9);
+  flex: none;
+}
+.brand-mark svg { width: 20px; height: 20px; }
+.brand-name { display: block; line-height: 1.1; }
+.brand-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav a {
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.nav a:hover { background: #fff; color: var(--ink); text-decoration: none; }
+.nav a[aria-current="page"] { background: var(--ink); color: #fff; }
+
+.header-cta { display: inline-flex; }
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+  place-items: center;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  content: "";
+  position: relative;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.nav-toggle span::before { position: absolute; top: -6px; }
+.nav-toggle span::after { position: absolute; top: 6px; }
+.nav-toggle[aria-expanded="true"] span { background: transparent; }
+.nav-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* --- buttons ------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  white-space: nowrap;
+}
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 14px 26px -16px rgba(21, 15, 46, 0.9);
+}
+.btn-primary:hover { background: #241a4d; box-shadow: 0 20px 34px -18px rgba(21, 15, 46, 0.9); }
+
+.btn-accent {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 14px 26px -18px rgba(120, 170, 20, 0.9);
+}
+.btn-accent:hover { background: #d6ff7a; }
+
+.btn-ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.btn-ghost:hover { background: #fff; border-color: rgba(21, 15, 46, 0.18); }
+
+.btn-sm { padding: 11px 18px; font-size: 0.9rem; }
+.btn svg { width: 17px; height: 17px; }
+
+/* --- section furniture --------------------------------------------------- */
+.section { padding-block: clamp(48px, 7vw, 88px); }
+.section-head { max-width: 640px; margin-bottom: 30px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: var(--violet-soft);
+  padding: 7px 13px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+.section h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); }
+.section-head p { margin-top: 12px; color: var(--ink-3); font-size: 1.02rem; }
+
+/* --- hero ---------------------------------------------------------------- */
+.hero { padding-block: clamp(38px, 6vw, 74px) clamp(28px, 4vw, 48px); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6.2vw, 4.15rem);
+  line-height: 1.02;
+  margin-bottom: 20px;
+}
+.hero h1 em {
+  font-style: normal;
+  position: relative;
+  white-space: nowrap;
+  color: var(--violet);
+}
+.hero h1 em::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0.06em;
+  height: 0.32em;
+  background: var(--lime);
+  border-radius: 4px;
+  z-index: -1;
+  transform: rotate(-1.2deg);
+}
+.hero-lede {
+  font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px dashed rgba(21, 15, 46, 0.14);
+}
+.hero-stats div strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.hero-stats div span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* hero art — stacked mock cards, no images needed */
+.hero-art {
+  position: relative;
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+}
+.mock {
+  position: absolute;
+  width: min(292px, 76%);
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  padding: 14px;
+  animation: float 7s ease-in-out infinite;
+}
+.mock .mock-art {
+  height: 118px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+.mock-a .mock-art svg, .mock-c .mock-art svg { width: 40px; height: 40px; opacity: 0.85; }
+.mock .mock-art svg {
+  width: 46px;
+  height: 46px;
+  color: #fff;
+  filter: drop-shadow(0 6px 12px rgba(21, 15, 46, 0.2));
+}
+.mock h4 { font-size: 1rem; margin-bottom: 4px; }
+.mock .mock-meta { font-size: 0.78rem; color: var(--ink-3); font-weight: 600; }
+.mock .mock-code {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  background: #f6f3ff;
+  border: 1px dashed rgba(107, 62, 245, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mock .mock-code b { color: var(--violet); font-weight: 700; }
+
+.mock-a { transform: rotate(-6deg) translate(-46px, -26px); z-index: 1; animation-delay: -0.4s; }
+/* back cards show artwork only — a stacked deck, not half-readable text */
+.mock-a h4, .mock-a .mock-meta, .mock-a .mock-code,
+.mock-c h4, .mock-c .mock-meta, .mock-c .mock-code { display: none; }
+.mock-a, .mock-c { padding: 11px; }
+.mock-a .mock-art, .mock-c .mock-art { height: 168px; margin-bottom: 0; }
+.mock-b { transform: rotate(2.5deg) translate(4px, 8px); z-index: 3; width: min(310px, 80%); }
+.mock-c { transform: rotate(8deg) translate(52px, 92px); z-index: 2; animation-delay: -2.6s; }
+
+.sticker {
+  position: absolute;
+  right: 4%;
+  top: 6%;
+  z-index: 5;
+  background: var(--sun);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+  padding: 12px 16px;
+  border-radius: 999px;
+  transform: rotate(8deg);
+  box-shadow: 0 16px 30px -18px rgba(180, 130, 0, 0.9);
+}
+.sticker-2 {
+  position: absolute;
+  left: -2%;
+  bottom: 2%;
+  z-index: 5;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transform: rotate(-6deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sticker-2 i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #35d07f;
+  box-shadow: 0 0 0 4px rgba(53, 208, 127, 0.18);
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+/* --- streak -------------------------------------------------------------- */
+.streak-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #1c1440, #2c1f66 55%, #43268f);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 42px);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(20px, 4vw, 44px);
+  align-items: center;
+}
+.streak-card::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -120px;
+  top: -190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 247, 94, 0.35), transparent 65%);
+  pointer-events: none;
+}
+.streak-card h2 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 2rem); }
+.streak-card p { color: rgba(255, 255, 255, 0.74); margin-top: 10px; font-size: 0.98rem; }
+.streak-card .eyebrow {
+  background: rgba(201, 247, 94, 0.16);
+  color: var(--lime);
+}
+.streak-card .eyebrow .dot { background: var(--lime); }
+
+.streak-panel { display: grid; gap: 14px; justify-items: center; }
+.dots {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dots li {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.dots li.is-done {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #20143f;
+}
+.dots li.is-today {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.dots li.is-last {
+  border-color: rgba(255, 209, 102, 0.7);
+  color: var(--sun);
+}
+.streak-status {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  min-height: 1.4em;
+}
+.streak-actions { display: grid; gap: 10px; justify-items: center; }
+.streak-claim[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.streak-note { font-size: 0.74rem; color: rgba(255, 255, 255, 0.5); }
+
+.reward {
+  display: none;
+  margin-top: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px dashed rgba(201, 247, 94, 0.5);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  gap: 10px;
+  animation: pop 0.4s ease;
+}
+.reward.is-open { display: grid; }
+.reward strong { font-family: var(--font-display); color: var(--lime); font-size: 1.02rem; }
+.reward code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  justify-self: start;
+}
+.reward span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- mods toolbar -------------------------------------------------------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.search {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 380px;
+}
+.search svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+}
+.search input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 13px 18px 13px 44px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.search input::placeholder { color: var(--ink-3); }
+.search input:focus {
+  outline: none;
+  border-color: rgba(107, 62, 245, 0.55);
+  box-shadow: 0 0 0 4px rgba(107, 62, 245, 0.12);
+}
+.count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-left: auto;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.chip:hover { transform: translateY(-1px); border-color: rgba(107, 62, 245, 0.35); }
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* --- mod grid ------------------------------------------------------------ */
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 20px;
+}
+.mod-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.mod-card:hover {
+  transform: translateY(-5px) rotate(-0.35deg);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(107, 62, 245, 0.28);
+}
+.mod-art {
+  position: relative;
+  height: 132px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-size: 2.9rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mod-art svg {
+  width: 58px;
+  height: 58px;
+  color: #fff;
+  filter: drop-shadow(0 8px 16px rgba(21, 15, 46, 0.22));
+  position: relative;
+  z-index: 1;
+}
+.mod-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(circle at 12% 92%, rgba(255, 255, 255, 0.3), transparent 50%);
+  z-index: -1;
+}
+.mod-format {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+.mod-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px 6px 6px;
+  flex: 1;
+}
+.tag {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: var(--violet-soft);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.mod-body h3 { font-size: 1.06rem; }
+.mod-note {
+  font-size: 0.87rem;
+  color: var(--ink-3);
+  line-height: 1.5;
+  flex: 1;
+}
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  background: #f8f6ff;
+  border: 1px dashed rgba(107, 62, 245, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 6px 6px 6px 12px;
+}
+.code-row code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.copy-btn {
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+  flex: none;
+}
+.copy-btn:hover { background: var(--violet); transform: translateY(-1px); }
+.copy-btn.is-copied { background: #22a35f; }
+
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f2eeff;
+  color: var(--violet);
+  border: 1px solid rgba(107, 62, 245, 0.24);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+}
+.dl-btn:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.dl-btn svg { width: 15px; height: 15px; flex: none; }
+
+/* card artwork from a real preview image */
+.mod-art.has-image {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #ddd;
+}
+.mod-art.has-image > svg { display: none; }
+.mod-art.has-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 6, 28, 0.05) 40%, rgba(10, 6, 28, 0.55));
+  border-radius: inherit;
+}
+.art-zoom {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -8px rgba(10, 6, 28, 0.7);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.art-zoom:hover { transform: translateY(-1px); background: #fff; }
+.art-zoom svg { width: 14px; height: 14px; }
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.card-actions .dl-btn { flex: 1 1 auto; }
+.card-actions .share-btn { flex: 0 0 auto; }
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 10px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.share-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.share-btn svg { width: 15px; height: 15px; flex: none; }
+
+/* shared link lands on a card — flash it so it is obvious */
+.mod-card.is-flash {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(107, 62, 245, 0.22), var(--shadow-lg);
+}
+
+/* --- lightbox ------------------------------------------------------------ */
+body.no-scroll { overflow: hidden; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 6, 28, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 40px);
+  gap: 8px;
+  animation: pop 0.2s ease;
+}
+.lightbox[hidden] { display: none; }
+.lb-stage {
+  margin: 0;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lb-stage img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #120c26;
+}
+.lb-stage figcaption {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 0.86rem;
+  padding-inline: 4px;
+}
+.lb-stage figcaption strong { font-family: var(--font-display); font-size: 1rem; }
+.lb-stage figcaption span { color: rgba(255, 255, 255, 0.62); }
+
+.lb-close, .lb-nav {
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.16s ease;
+}
+.lb-close:hover, .lb-nav:hover { background: rgba(255, 255, 255, 0.24); }
+.lb-close { position: absolute; top: 16px; right: 16px; font-size: 1.7rem; }
+.lb-nav[hidden] { display: none; }
+
+.lb-actions {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 8px;
+}
+.lb-actions a, .lb-actions button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--lime);
+  color: var(--ink);
+}
+.lb-actions button { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.lb-actions a[hidden] { display: none; }
+
+@media (max-width: 620px) {
+  .lb-nav { position: absolute; bottom: 74px; }
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  .lb-stage img { max-height: 62vh; }
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  padding: 56px 20px;
+  background: #fff;
+  border: 1px dashed rgba(21, 15, 46, 0.18);
+  border-radius: var(--radius-lg);
+  color: var(--ink-3);
+}
+.empty.is-shown { display: block; }
+.empty strong { display: block; font-family: var(--font-display); color: var(--ink); font-size: 1.1rem; margin-bottom: 6px; }
+
+/* --- how it works -------------------------------------------------------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  counter-reset: step;
+}
+.step {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.step-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.step:nth-child(1) .step-num { background: var(--violet-soft); color: var(--violet); }
+.step:nth-child(2) .step-num { background: var(--lime-soft); color: #5d8a00; }
+.step:nth-child(3) .step-num { background: var(--coral-soft); color: #c4382c; }
+.step h3 { font-size: 1.08rem; margin-bottom: 8px; }
+.step p { font-size: 0.92rem; color: var(--ink-3); }
+
+/* --- cta band ------------------------------------------------------------ */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: clamp(28px, 5vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+.cta-band::after {
+  content: "";
+  position: absolute;
+  inset: auto -60px -120px auto;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 247, 94, 0.5), transparent 68%);
+  pointer-events: none;
+}
+.cta-band h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.cta-band p { margin-top: 10px; color: var(--ink-3); max-width: 52ch; }
+
+/* --- footer -------------------------------------------------------------- */
+.site-footer {
+  margin-top: clamp(48px, 7vw, 80px);
+  border-top: 1px solid var(--line);
+  padding-block: 42px 34px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.8fr));
+  gap: 30px;
+}
+.footer-brand p {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  max-width: 36ch;
+}
+.footer-col h4 {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.footer-col a {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  padding-block: 5px;
+  text-decoration: none;
+}
+.footer-col a:hover { color: var(--violet); text-decoration: underline; }
+.footer-bottom {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(21, 15, 46, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+/* --- inner pages --------------------------------------------------------- */
+.page-head { padding-block: clamp(40px, 6vw, 72px) 8px; }
+.page-head h1 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); margin-bottom: 14px; }
+.page-head p { color: var(--ink-3); max-width: 58ch; font-size: 1.02rem; }
+
+.prose-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: var(--shadow);
+  margin-top: 32px;
+}
+.prose-card h2 {
+  font-size: 1.24rem;
+  margin-top: 32px;
+  margin-bottom: 10px;
+}
+.prose-card h2:first-child { margin-top: 0; }
+.prose-card p,
+.prose-card li { color: var(--ink-2); font-size: 0.97rem; }
+.prose-card p + p { margin-top: 12px; }
+.prose-card ul { margin: 10px 0 0; padding-left: 20px; }
+.prose-card li + li { margin-top: 7px; }
+.prose-card .meta { font-size: 0.82rem; color: var(--ink-3); }
+
+.request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 22px;
+  margin-top: 32px;
+  align-items: start;
+}
+.request-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 3.6vw, 38px);
+  box-shadow: var(--shadow);
+}
+.request-card h2 { font-size: 1.3rem; margin-bottom: 12px; }
+.request-card p { color: var(--ink-3); font-size: 0.96rem; }
+.request-card .btn { margin-top: 20px; }
+.template {
+  margin-top: 22px;
+  background: #f8f6ff;
+  border: 1px dashed rgba(107, 62, 245, 0.3);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.checklist { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.93rem;
+  color: var(--ink-2);
+}
+.checklist svg { width: 18px; height: 18px; flex: none; color: #22a35f; margin-top: 3px; }
+
+/* --- toast --------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 140%;
+  z-index: 120;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 13px 20px;
+  border-radius: 999px;
+  box-shadow: 0 24px 40px -22px rgba(21, 15, 46, 0.9);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: translate 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  max-width: calc(100vw - 32px);
+}
+.toast.is-shown { translate: -50% 0; }
+.toast svg { width: 17px; height: 17px; color: var(--lime); }
+
+/* --- reveal on scroll ---------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* --- responsive ---------------------------------------------------------- */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-art { min-height: 330px; order: -1; }
+  .request-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { display: grid; order: 3; }
+  .header-cta { display: none; }
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 10px var(--pad) 18px;
+    box-shadow: 0 30px 40px -34px rgba(21, 15, 46, 0.6);
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav a { padding: 12px 14px; border-radius: 12px; }
+  .steps { grid-template-columns: 1fr; }
+  .streak-card { grid-template-columns: 1fr; }
+  .streak-panel { justify-items: stretch; }
+  .streak-actions { justify-items: stretch; }
+  .streak-claim { width: 100%; }
+  .dots { justify-content: center; }
+  .cta-band { grid-template-columns: 1fr; }
+  .cta-band .btn { justify-self: start; }
+}
+
+@media (max-width: 620px) {
+  .hero-art { min-height: 262px; margin-bottom: 4px; }
+  .mock { width: min(228px, 64%); padding: 11px; }
+  .mock .mock-art { height: 86px; margin-bottom: 9px; }
+  .mock .mock-art svg { width: 36px; height: 36px; }
+  .mock h4 { font-size: 0.94rem; }
+  .mock .mock-meta { font-size: 0.72rem; }
+  .mock .mock-code { margin-top: 9px; font-size: 0.7rem; padding: 7px 9px; }
+  .mock-a { transform: rotate(-6deg) translate(-34px, -22px); }
+  .mock-b { transform: rotate(2.5deg) translate(16px, 12px); width: min(238px, 68%); }
+  .mock-c { display: none; }
+  .sticker { top: 2%; right: 0; font-size: 0.74rem; padding: 10px 14px; }
+  .sticker-2 { left: 0; bottom: 0; font-size: 0.74rem; padding: 9px 13px; }
+}
+
+@media (max-width: 420px) {
+  .streak-card { padding: 22px 16px; }
+  .dots { gap: 6px; }
+  .dots li { width: 30px; height: 30px; border-radius: 10px; font-size: 0.75rem; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .hero-stats { gap: 20px; }
+  .hero-stats div strong { font-size: 1.25rem; }
+  .mod-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .count { margin-left: 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* --- single-file additions ------------------------------------------------ */
+[hidden] { display: none !important; }
+#mods, #streak { scroll-margin-top: 96px; }
+</style>
+</head>
+<body>
+<!--
+  ===========================================================================
+  ADS NITRO PLAYZ — one-file site (home / request / privacy, hash-routed)
+  ---------------------------------------------------------------------------
+  Everything is in this file. To edit:
+    1. Brand name   → search for "ADS Nitro Playz"
+    2. WhatsApp     → the `whatsapp:` line in the SITE block below
+    3. Mods         → the MODS list below (copy a block, change the values)
+    4. Previews     → add `image: "files/photo.jpg"` (card artwork) and
+                      `images: ["files/1.jpg", "files/2.jpg"]` (gallery) to a mod.
+    5. Downloads    → add `file: "files/your-file.glb"` to a mod (and a `size`),
+                      then put the real file in the files/ folder next to this
+                      page. A mod can have a code, a file, or both. A full
+                      https link works too (Google Drive, Dropbox, etc.).
+    6. Day-7 reward → the SURPRISE block below
+  Categories and the result count rebuild themselves from the data, and the
+  card icon comes from the category, so there are no image files to upload.
+  ===========================================================================
+-->
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M36 12 22 36h9l-3 16 15-25h-9z" fill="#fff"/></svg>
+      </span>
+      <span>
+        <span class="brand-name" data-site-name>ADS Nitro Playz</span>
+        <span class="brand-sub">Mods &amp; 3D files</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#/home" data-route="home">Home</a>
+      <a href="#/mods" data-route="mods">Mods</a>
+      <a href="#/request" data-route="request">Request a Mod</a>
+      <a href="#/privacy" data-route="privacy">Privacy</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="#/request">
+      Request a mod
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ VIEW: HOME ============================ -->
+  <div class="view" id="view-home">
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span>Fresh drops every week</span>
+          <h1>Level up your game with <em>free mods</em>.</h1>
+          <p class="hero-lede">
+            Game-ready characters, vehicles, maps and 3D files — all in one place.
+            Pick a mod, tap copy, load it in game. No account, no paywall, no waiting.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/mods">
+              Browse the mods
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#/request">Can't find it? Ask us</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>Free</strong><span>Every code</span></div>
+            <div><strong>GLB · FBX</strong><span>Formats</span></div>
+            <div><strong>1 tap</strong><span>To copy</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="mock mock-a">
+            <div class="mock-art" style="background:linear-gradient(135deg,#ff6f61,#ffd166)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5V12l1.9-4.4A2 2 0 0 1 7.7 6.4h8.6a2 2 0 0 1 1.8 1.2L20 12v4.5"/><path d="M4 12h16"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/><path d="M5.6 17H3v-2.5"/></svg>
+            </div>
+            <h4>Neon Drift Pack</h4>
+            <div class="mock-meta">Vehicles · GLB</div>
+            <div class="mock-code"><span>ADS-NTR-4821</span><b>Copy</b></div>
+          </div>
+          <div class="mock mock-b">
+            <div class="mock-art" style="background:linear-gradient(135deg,#6b3ef5,#5ec8ff)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/></svg>
+            </div>
+            <h4>Shadow Ops Character</h4>
+            <div class="mock-meta">Characters · GLB</div>
+            <div class="mock-code"><span>ADS-NTR-9023</span><b>Copy</b></div>
+          </div>
+          <div class="mock mock-c">
+            <div class="mock-art" style="background:linear-gradient(135deg,#c9f75e,#5ec8ff)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+            </div>
+            <h4>Plasma Rifle MK-II</h4>
+            <div class="mock-meta">Weapons · GLB</div>
+            <div class="mock-code"><span>ADS-NTR-7740</span><b>Copy</b></div>
+          </div>
+          <span class="sticker">100% free</span>
+          <span class="sticker-2"><i></i> Codes checked daily</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="streak" aria-labelledby="streak-title">
+      <div class="streak-card">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Daily reward</span>
+          <h2 id="streak-title">Come back 7 days. Win a surprise mod.</h2>
+          <p>Tap once a day. Miss a day and you slip back one day. Seven taps in a row unlocks a bonus code you won't find in the list.</p>
+          <div class="reward" id="streak-reward">
+            <strong id="reward-name">Surprise mod</strong>
+            <code id="reward-code">ADS-GOLD-0007</code>
+            <span id="reward-note"></span>
+            <button class="btn btn-accent btn-sm" type="button" id="reward-copy" data-code="" style="justify-self:start">Copy reward code</button>
+          </div>
+        </div>
+        <div class="streak-panel">
+          <ul class="dots" id="streak-dots" aria-label="Streak progress"></ul>
+          <div class="streak-actions">
+            <button class="btn btn-accent streak-claim" type="button" id="streak-claim">Claim today's tap</button>
+            <span class="streak-status" id="streak-status" role="status" aria-live="polite">Tap once a day to build your streak.</span>
+            <span class="streak-note">Saved on this device only</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="mods" aria-labelledby="mods-title">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>The catalogue</span>
+        <h2 id="mods-title">Pick a mod. Tap copy.</h2>
+        <p>Every card carries a code. Copy it, paste it where you load your mods, and you're in. Filter by type or search by name.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label for="mod-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search mods</label>
+          <input id="mod-search" type="search" placeholder="Search mods, formats, tags…" autocomplete="off">
+        </div>
+        <span class="count" id="mod-count"></span>
+      </div>
+
+      <div class="chips" id="mod-chips" role="group" aria-label="Filter by category"></div>
+
+      <div class="mod-grid" id="mod-grid"></div>
+
+      <div class="empty" id="mod-empty">
+        <strong>Nothing matched that</strong>
+        <p>Try a different word, or ask us for it — we take requests.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="how-title">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>How it works</span>
+        <h2 id="how-title">Three steps, about ten seconds.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>Pick a mod</h3>
+          <p>Filter by vehicles, characters, weapons, maps, skins or props. Every card shows the format before you copy.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>Tap copy</h3>
+          <p>One tap puts the code on your clipboard. It works on phones and desktops, with no sign-up and no redirects.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Load it in game</h3>
+          <p>Paste the code into your mod loader or import the file, then jump back in. That's the whole process.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" style="padding-top:0">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Missing a mod you want?</h2>
+          <p>Tell us the game, the character or the file type. Requests go straight to our WhatsApp channel and most land in the next drop.</p>
+        </div>
+        <a class="btn btn-accent" href="#/request">Request a mod</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================== VIEW: REQUEST =========================== -->
+  <div class="view" id="view-request" hidden>
+
+    <section class="wrap page-head">
+      <span class="eyebrow"><span class="dot"></span>Takes a minute</span>
+      <h1>Request a mod</h1>
+      <p>Want something that isn't in the catalogue? Tell us what you're after and we'll try to add it to the next drop. Everything runs through our WhatsApp channel — no forms, no account.</p>
+    </section>
+
+    <section class="wrap section" style="padding-top:26px">
+      <div class="request-grid">
+
+        <div class="request-card reveal">
+          <h2>Send it on WhatsApp</h2>
+          <p>Join the channel, post your request in the chat. That's where new codes get announced first, too.</p>
+          <a class="btn btn-primary" href="#" data-whatsapp target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.93-4.4-.15-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+            Join the channel
+          </a>
+          <p style="margin-top:14px;font-size:0.86rem">The channel link is set once in the <code>SITE</code> block at the top of this file's script — swap in your own invite before you publish.</p>
+
+          <h2 style="margin-top:32px">What to include</h2>
+          <ul class="checklist">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>The game or app the mod is for, and its version.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>The file type you need — GLB, FBX, texture pack or a code.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>A screenshot or reference picture if you have one.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Whether it's for personal use or a public build.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="request-card reveal">
+          <h2>Copy a ready-made message</h2>
+          <p>Fill this in, copy it, paste it in the channel. Saves you typing and gets your request answered faster.</p>
+          <div class="template" id="request-template">Mod name: 
+Game + version: 
+File type: GLB / FBX / PNG / code
+Reference: (link or screenshot)
+Use: personal / public build</div>
+          <button class="btn btn-accent" type="button" id="copy-template" data-code="">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a3 3 0 0 0-3 3v6.5A2.5 2.5 0 0 0 5.5 15"/></svg>
+            Copy the template
+          </button>
+          <p style="margin-top:22px;font-size:0.88rem">Turnaround depends on what's asked for — most requests are handled in the next weekly drop. Nothing is guaranteed, and we only share files we're allowed to pass on.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================== VIEW: PRIVACY =========================== -->
+  <div class="view" id="view-privacy" hidden>
+
+    <section class="wrap page-head">
+      <span class="eyebrow"><span class="dot"></span>Plain English, no fine print</span>
+      <h1>Privacy policy</h1>
+      <p>The short version: this site has no accounts and no sign-up, and it doesn't ask for your name, email or phone number.</p>
+    </section>
+
+    <section class="wrap section" style="padding-top:26px">
+      <div class="prose-card">
+        <p class="meta">Last updated: 11 December 2026</p>
+
+        <h2>What we collect</h2>
+        <p>Nothing that identifies you. There are no accounts, no newsletter and no contact forms on this site. We do not store your name, email address or phone number, and we do not ask for them anywhere.</p>
+        <p>The one thing kept on your device is your daily-streak progress, saved in your browser's local storage so the seven-day counter remembers where you got to. It never leaves your device, and clearing your browser data removes it.</p>
+
+        <h2>Cookies and ads</h2>
+        <p>This site sets no cookies of its own. If ads or analytics are added later, those third parties may set their own cookies and will be listed here, with a way to opt out where the law requires it.</p>
+
+        <h2>External links</h2>
+        <p>Codes, download links and the WhatsApp channel take you to other websites and apps. Those services have their own privacy policies and their own rules about what they store. We are not responsible for their content, their policies or what they do with your data.</p>
+
+        <h2>Children</h2>
+        <p>The site is not directed at children under 13. Because we collect no personal information at all, there is nothing for a parent or guardian to request removal of.</p>
+
+        <h2>Mod files and safety</h2>
+        <p>Mods and 3D files are shared for personal use. Always keep a backup of your game files before installing anything, and scan downloaded files with your own antivirus. Use at your own risk.</p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li>Block or clear local storage in your browser to reset the streak and any saved preference.</li>
+          <li>Use private browsing if you would rather nothing is remembered between visits.</li>
+          <li>Ask us to remove a code or file by messaging the channel — we act on takedown requests from rights holders.</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>Questions about this policy, or a rights-holder takedown request? Reach us through the <a href="#" data-whatsapp>WhatsApp channel</a> or the <a href="#/request">request page</a>.</p>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, the date at the top of the page changes with it. Keep an eye on it if you use the site regularly.</p>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M36 12 22 36h9l-3 16 15-25h-9z" fill="#fff"/></svg>
+          </span>
+          <span>
+            <span class="brand-name" data-site-name>ADS Nitro Playz</span>
+            <span class="brand-sub">Mods &amp; 3D files</span>
+          </span>
+        </a>
+        <p>Free game mods and 3D files, kept in one clean list. Copy a code, load it in game, come back for the next drop.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="#/home">Home</a>
+        <a href="#/mods">Mods</a>
+        <a href="#/request">Request a mod</a>
+        <a href="#/privacy">Privacy policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="#" data-whatsapp>WhatsApp channel</a>
+        <a href="#/request">Send a request</a>
+        <a href="#/streak">Daily reward</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> <span data-site-name>ADS Nitro Playz</span>. Mods are shared for personal use. Sample catalogue — edit the <code>MODS</code> list in this file, and drop download files into the <code>files/</code> folder.</span>
+      <span class="stamp" data-build>v1.3 · build 2026-12-19</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   ADS NITRO PLAYZ — site content
+   --------------------------------------------------------------------------
+   Everything you normally want to change lives in this one file.
+   1. SITE     → brand name, WhatsApp link, hero copy
+   2. MODS     → the mod catalogue (one object per card)
+   3. SURPRISE → the day-7 reward code
+
+   To add a mod, copy a block, change the values, keep the commas.
+   Categories are picked up automatically — type a new one and it appears
+   as a filter chip.
+   ========================================================================== */
+
+window.SITE = {
+  name: "ADS Nitro Playz",
+  tagline: "Game mods, GLB & FBX files — free, one tap, no sign-up.",
+  // Replace with your own channel / group invite link:
+  whatsapp: "https://whatsapp.com/channel/000000000000000000000000",
+  whatsappLabel: "Join the WhatsApp channel",
+  requestEmail: "hello@adsnitroplayz.com"
+};
+
+window.MODS = [
+  {
+    name: "Neon Drift Car Pack",
+    code: "ADS-NTR-4821",
+    category: "Vehicles",
+    format: "GLB",
+    colors: ["#6b3ef5", "#5ec8ff"],
+    note: "8 low-poly drift cars with working lights and a swappable livery texture.",
+    tags: ["car", "racing", "lowpoly", "drift"],
+    // optional download — relative path inside files/, or a full https link
+    file: "files/sample-mod.glb",
+    size: "764 B"
+  },
+  {
+    name: "Skyline R34 Street",
+    code: "ADS-NTR-1177",
+    category: "Vehicles",
+    format: "FBX",
+    colors: ["#ff6f61", "#ffd166"],
+    note: "Rigged street build with open doors, boot and a spare-wheel slot.",
+    tags: ["car", "jdm", "rigged"]
+  },
+  {
+    name: "Shadow Ops Character",
+    code: "ADS-NTR-9023",
+    category: "Characters",
+    format: "GLB",
+    colors: ["#2b2050", "#a07bff"],
+    note: "Full body rig, 12 animations, 4K PBR textures and a masked head variant.",
+    tags: ["character", "rigged", "animated", "pbr"]
+  },
+  {
+    name: "Mecha Pilot Bundle",
+    code: "ADS-NTR-3358",
+    category: "Characters",
+    format: "FBX",
+    colors: ["#5ec8ff", "#c9f75e"],
+    note: "Pilot suit plus helmet set, split into 14 parts for easy recolouring.",
+    tags: ["character", "mech", "sci-fi"]
+  },
+  {
+    name: "Plasma Rifle MK-II",
+    code: "ADS-NTR-7740",
+    category: "Weapons",
+    format: "GLB",
+    colors: ["#c9f75e", "#2b2050"],
+    note: "Game-ready rifle with emissive coils, muzzle flash mesh and 2 skins.",
+    tags: ["weapon", "gun", "sci-fi"]
+  },
+  {
+    name: "Katana Chroma Set",
+    code: "ADS-NTR-2288",
+    category: "Weapons",
+    format: "FBX",
+    colors: ["#a07bff", "#ff6f61"],
+    note: "Five blades with sheaths, hand-fitted to standard humanoid rigs.",
+    tags: ["weapon", "melee", "sword"]
+  },
+  {
+    name: "Rooftop Parkour Map",
+    code: "ADS-NTR-6612",
+    category: "Maps",
+    format: "GLB",
+    colors: ["#ffd166", "#ff6f61"],
+    note: "Dense city block with 40 jump points, ladders, and baked night lighting.",
+    tags: ["map", "parkour", "city"]
+  },
+  {
+    name: "Desert Outpost",
+    code: "ADS-NTR-5501",
+    category: "Maps",
+    format: "FBX",
+    colors: ["#ffb26b", "#ff6f61"],
+    note: "Sandbox outpost kit: 60 modular pieces you can snap together yourself.",
+    tags: ["map", "modular", "desert"]
+  },
+  {
+    name: "Chrome Skin Pack",
+    code: "ADS-NTR-8845",
+    category: "Skins",
+    format: "PNG",
+    colors: ["#5ec8ff", "#a07bff"],
+    note: "12 seamless chrome and holographic textures at 2K, tileable.",
+    tags: ["texture", "skin", "chrome"]
+  },
+  {
+    name: "Graffiti Wall Textures",
+    code: "ADS-NTR-4419",
+    category: "Skins",
+    format: "PNG",
+    colors: ["#c9f75e", "#ff6f61"],
+    note: "20 hand-made wall decals with alpha, ready to drop on any flat surface.",
+    tags: ["texture", "decal", "graffiti"]
+  },
+  {
+    name: "Cyber Street Props",
+    code: "ADS-NTR-7093",
+    category: "Props",
+    format: "GLB",
+    colors: ["#6b3ef5", "#c9f75e"],
+    note: "Vending machines, cables, holo-signs and bins — 35 pieces, shared atlas.",
+    tags: ["props", "cyberpunk", "environment"]
+  },
+  {
+    name: "Anime Emote Rig",
+    code: "ADS-NTR-9902",
+    category: "Animations",
+    format: "FBX",
+    colors: ["#ff6f61", "#a07bff"],
+    note: "18 looping emotes — dance, wave, facepalm, victory — on a clean humanoid rig.",
+    tags: ["animation", "emote", "rig"]
+  },
+  {
+    name: "Unique Stone Maze",
+    category: "Maps",
+    format: "ITAMOD",
+    colors: ["#7b6a4a", "#c9f75e"],
+    note: "Stone maze map with a start gate, a finish line and a ring of gift boxes. Preview screenshots included.",
+    tags: ["maze", "map", "itamod", "ita", "stone"],
+    file: "files/Unique_Stone_Maze.itamod",
+    size: "4.9 MB",
+    image: "files/unique-stone-maze-1.jpg",
+    images: [
+      "files/unique-stone-maze-1.jpg",
+      "files/unique-stone-maze-2.jpg",
+      "files/unique-stone-maze-3.jpg"
+    ]
+  },
+  {
+    name: "Install Guide (PDF)",
+    category: "Guides",
+    format: "PDF",
+    colors: ["#5ec8ff", "#6b3ef5"],
+    note: "One-page walkthrough: copy the code, paste it in your loader, restart, play.",
+    tags: ["guide", "pdf", "help", "install"],
+    // no "code" field — this card is download-only
+    file: "files/mod-install-guide.pdf",
+    size: "2 KB"
+  }
+];
+
+/* Day-7 reward. Shown once the streak hits seven taps. */
+window.SURPRISE = {
+  name: "Golden Nitro Crate",
+  code: "ADS-GOLD-0007",
+  note: "A full prop pack plus every code above unlocked in one bundle."
+};
+
+</script>
+<script>
+/* ==========================================================================
+   ADS NITRO PLAYZ — behaviour
+   Catalogue rendering, search + filters, copy-to-clipboard, 7-day streak.
+   No build step, no dependencies.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var SITE = window.SITE || {};
+  var MODS = window.MODS || [];
+  var SURPRISE = window.SURPRISE || null;
+
+  /* ---------------------------------------------------------- card artwork */
+  // Inline SVG per category — no image files, no emoji font needed.
+  var ICONS = {
+    Vehicles: '<path d="M4 16.5V12l1.9-4.4A2 2 0 0 1 7.7 6.4h8.6a2 2 0 0 1 1.8 1.2L20 12v4.5"/><path d="M4 12h16"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/><path d="M5.6 17H3v-2.5"/>',
+    Characters: '<circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>',
+    Weapons: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',
+    Maps: '<path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+    Skins: '<path d="M12 3.5c-4.7 0-8.5 3.5-8.5 7.8 0 4.3 3.8 7.7 8.5 7.7 1.4 0 2.2-.9 2.2-2 0-.6-.3-1-.6-1.5-.3-.4-.6-.9-.6-1.4 0-1.1.9-2 2-2h1.6c2.3 0 4.4-1.8 4.4-4.1 0-2.5-3.6-4.5-8-4.5Z"/><circle cx="8" cy="10" r="1.1"/><circle cx="12" cy="8" r="1.1"/><circle cx="16" cy="10" r="1.1"/>',
+    Props: '<path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/>',
+    Animations: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.7l5.4 3.3L10 15.3z"/>',
+    Other: '<path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/>'
+  };
+
+  function slugify(text) {
+    return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  function iconSvg(category) {
+    var paths = ICONS[category] || ICONS.Other;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+
+  var BUILD = "v1.3 · build 2026-12-19";
+  var STREAK_KEY = "adsnitro.streak.v1";
+
+  /* ------------------------------------------------------------------ utils */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function dayDiff(fromKey, toKey) {
+    var a = fromKey.split("-").map(Number);
+    var b = toKey.split("-").map(Number);
+    var from = Date.UTC(a[0], a[1] - 1, a[2]);
+    var to = Date.UTC(b[0], b[1] - 1, b[2]);
+    return Math.round((to - from) / 86400000);
+  }
+
+  /* ------------------------------------------------------------------ toast */
+  var toastEl = $("#toast");
+  var toastTimer = null;
+
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+      "<span></span>";
+    toastEl.lastChild.textContent = message;
+    toastEl.classList.add("is-shown");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-shown"); }, 2200);
+  }
+
+  /* ------------------------------------------------------------- clipboard */
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    // Try the modern API first, then fall back — it can reject on file:// pages
+    // and in browsers where clipboard permission is denied.
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text) ? undefined : Promise.reject(new Error("copy failed"));
+      });
+    }
+    return legacyCopy(text) ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+  }
+
+  function wireCopyButtons(root) {
+    $$(".copy-btn", root).forEach(function (btn) {
+      if (btn.dataset.wired) return;
+      btn.dataset.wired = "1";
+      btn.addEventListener("click", function () {
+        var code = btn.dataset.code || "";
+        copyText(code).then(function () {
+          var label = btn.textContent;
+          btn.textContent = "Copied!";
+          btn.classList.add("is-copied");
+          toast("Code " + code + " copied");
+          setTimeout(function () {
+            btn.textContent = label;
+            btn.classList.remove("is-copied");
+          }, 1600);
+        }).catch(function () {
+          toast("Could not copy — select the code by hand");
+        });
+      });
+    });
+  }
+
+
+  /* --------------------------------------------------------------- lightbox */
+  var lightboxEl = null;
+  var lbState = { mod: null, index: 0 };
+
+  function galleryFor(mod) {
+    if (!mod) return [];
+    return (mod.images && mod.images.length) ? mod.images : (mod.image ? [mod.image] : []);
+  }
+
+  function buildLightbox() {
+    if (lightboxEl) return lightboxEl;
+    var el = document.createElement("div");
+    el.className = "lightbox";
+    el.id = "lightbox";
+    el.hidden = true;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", "Mod preview");
+    el.innerHTML =
+      '<button class="lb-close" type="button" aria-label="Close preview">&times;</button>' +
+      '<button class="lb-nav lb-prev" type="button" aria-label="Previous image">&#8249;</button>' +
+      '<figure class="lb-stage"><img alt=""><figcaption><strong></strong><span></span></figcaption></figure>' +
+      '<button class="lb-nav lb-next" type="button" aria-label="Next image">&#8250;</button>' +
+      '<div class="lb-actions"><a class="lb-dl" download>Download</a><button class="lb-share" type="button">Share</button></div>';
+    document.body.appendChild(el);
+
+    el.querySelector(".lb-close").addEventListener("click", closeLightbox);
+    el.querySelector(".lb-prev").addEventListener("click", function () { stepLightbox(-1); });
+    el.querySelector(".lb-next").addEventListener("click", function () { stepLightbox(1); });
+    el.addEventListener("click", function (e) { if (e.target === el) closeLightbox(); });
+    el.querySelector(".lb-share").addEventListener("click", function () { shareMod(lbState.mod); });
+    document.addEventListener("keydown", function (e) {
+      if (el.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    lightboxEl = el;
+    return el;
+  }
+
+  function paintLightbox() {
+    var mod = lbState.mod;
+    var list = galleryFor(mod);
+    var el = lightboxEl;
+    if (!mod || !list.length) return;
+
+    var img = el.querySelector("img");
+    img.src = list[lbState.index];
+    img.alt = mod.name + " — preview " + (lbState.index + 1);
+    el.querySelector("figcaption strong").textContent = mod.name;
+    el.querySelector("figcaption span").textContent =
+      (mod.category || "") + (list.length > 1 ? " · " + (lbState.index + 1) + " / " + list.length : "");
+
+    var dl = el.querySelector(".lb-dl");
+    if (mod.file) {
+      dl.href = mod.file;
+      dl.hidden = false;
+      dl.textContent = "Download" + (mod.size ? " · " + mod.size : "");
+      if (!/^https?:/i.test(mod.file)) dl.setAttribute("download", "");
+      else dl.removeAttribute("download");
+    } else {
+      dl.hidden = true;
+    }
+
+    var multi = list.length > 1;
+    el.querySelector(".lb-prev").hidden = !multi;
+    el.querySelector(".lb-next").hidden = !multi;
+  }
+
+  function openLightbox(mod, index) {
+    if (!mod) return;
+    buildLightbox();
+    lbState.mod = mod;
+    lbState.index = Math.max(0, Math.min(index || 0, galleryFor(mod).length - 1));
+    paintLightbox();
+    lightboxEl.hidden = false;
+    document.body.classList.add("no-scroll");
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.hidden = true;
+    document.body.classList.remove("no-scroll");
+  }
+
+  function stepLightbox(dir) {
+    var list = galleryFor(lbState.mod);
+    if (list.length < 2) return;
+    lbState.index = (lbState.index + dir + list.length) % list.length;
+    paintLightbox();
+  }
+
+  /* ------------------------------------------------------------------ share */
+  function shareMod(mod) {
+    if (!mod) return;
+    var slug = mod.slug || slugify(mod.name);
+    var base = location.origin && location.origin !== "null" ? location.origin + location.pathname : location.href.split("#")[0];
+    var url = base + "#/mod/" + slug;
+    var payload = {
+      title: mod.name + " — ADS Nitro Playz",
+      text: (mod.note || mod.name) + " (free download)",
+      url: url
+    };
+    if (navigator.share) {
+      navigator.share(payload).catch(function () { /* user dismissed */ });
+      return;
+    }
+    copyText(url).then(function () {
+      toast("Link copied — paste it anywhere");
+    }).catch(function () {
+      toast("Copy this link: " + url);
+    });
+  }
+
+  function wireCardActions(root) {
+    var map = {};
+    MODS.forEach(function (mod) { map[mod.slug || slugify(mod.name)] = mod; });
+
+    $$(".art-zoom", root).forEach(function (btn) {
+      if (btn.dataset.wired) return;
+      btn.dataset.wired = "1";
+      btn.addEventListener("click", function () {
+        openLightbox(map[btn.dataset.slug], 0);
+      });
+    });
+
+    $$(".share-btn", root).forEach(function (btn) {
+      if (btn.dataset.wired) return;
+      btn.dataset.wired = "1";
+      btn.addEventListener("click", function () { shareMod(map[btn.dataset.slug]); });
+    });
+  }
+
+  /* ---------------------------------------------------------------- header */
+  function initHeader() {
+    var header = $(".site-header");
+    if (header) {
+      var onScroll = function () {
+        header.classList.toggle("is-stuck", window.scrollY > 8);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+    var toggle = $(".nav-toggle");
+    var nav = $("#site-nav");
+    if (toggle && nav) {
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      $$("a", nav).forEach(function (link) {
+        link.addEventListener("click", function () {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------ site links */
+  function initSiteLinks() {
+    $$("[data-whatsapp]").forEach(function (el) {
+      if (SITE.whatsapp) el.setAttribute("href", SITE.whatsapp);
+    });
+    $$("[data-site-name]").forEach(function (el) { el.textContent = SITE.name || "ADS Nitro Playz"; });
+    $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    $$("[data-build]").forEach(function (el) { el.textContent = BUILD; });
+  }
+
+  /* -------------------------------------------------------------- catalogue */
+  function renderCard(mod) {
+    var article = document.createElement("article");
+    article.className = "mod-card reveal";
+    article.dataset.category = mod.category || "Other";
+    article.dataset.search = [mod.name, mod.category, mod.format, mod.note, mod.file]
+      .concat(mod.tags || [])
+      .join(" ")
+      .toLowerCase();
+
+    var slug = mod.slug || slugify(mod.name);
+    var gallery = (mod.images && mod.images.length ? mod.images : (mod.image ? [mod.image] : []));
+    article.dataset.slug = slug;
+    article.id = "mod-" + slug;
+
+    var art = document.createElement("div");
+    art.className = "mod-art";
+    art.style.background = "linear-gradient(135deg, " + (mod.colors || ["#6b3ef5", "#5ec8ff"])[0] + ", " + (mod.colors || ["#6b3ef5", "#5ec8ff"])[1] + ")";
+    art.innerHTML = iconSvg(mod.category);
+
+    if (mod.image) {
+      art.classList.add("has-image");
+      art.style.backgroundImage = "url('" + mod.image + "')";
+      art.style.backgroundSize = "cover";
+      art.style.backgroundPosition = "center";
+      var zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "art-zoom";
+      zoom.dataset.slug = slug;
+      zoom.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span>Preview' +
+        (gallery.length > 1 ? " · " + gallery.length : "") + "</span>";
+      zoom.setAttribute("aria-label", "Preview images of " + mod.name);
+      art.appendChild(zoom);
+    } else {
+      art.setAttribute("aria-hidden", "true");
+    }
+
+    var fmt = document.createElement("span");
+    fmt.className = "mod-format";
+    fmt.textContent = mod.format || "GLB";
+    art.appendChild(fmt);
+
+    var body = document.createElement("div");
+    body.className = "mod-body";
+
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = mod.category || "Other";
+
+    var title = document.createElement("h3");
+    title.textContent = mod.name;
+
+    var note = document.createElement("p");
+    note.className = "mod-note";
+    note.textContent = mod.note || "";
+
+    body.appendChild(tag);
+    body.appendChild(title);
+    body.appendChild(note);
+
+    // a card can carry a code, a downloadable file, or both
+    if (mod.code) {
+      var row = document.createElement("div");
+      row.className = "code-row";
+
+      var code = document.createElement("code");
+      code.textContent = mod.code;
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.dataset.code = mod.code;
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code for " + mod.name);
+
+      row.appendChild(code);
+      row.appendChild(btn);
+      body.appendChild(row);
+    }
+
+    var actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    if (mod.file) {
+      var remote = /^https?:/i.test(mod.file);
+      var dl = document.createElement("a");
+      dl.className = "dl-btn";
+      dl.href = mod.file;
+      if (remote) {
+        dl.target = "_blank";
+        dl.rel = "noopener";
+      } else {
+        dl.setAttribute("download", "");
+      }
+      dl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg><span></span>';
+      dl.querySelector("span").textContent = "Download" + (mod.size ? " · " + mod.size : "");
+      dl.setAttribute("aria-label", "Download " + mod.name);
+      actions.appendChild(dl);
+    }
+
+    var share = document.createElement("button");
+    share.type = "button";
+    share.className = "share-btn";
+    share.dataset.slug = slug;
+    share.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.2M8.4 13.2l7.2 4.6"/></svg><span>Share</span>';
+    share.setAttribute("aria-label", "Share " + mod.name);
+    actions.appendChild(share);
+
+    if (actions.children.length) body.appendChild(actions);
+
+    article.appendChild(art);
+    article.appendChild(body);
+    return article;
+  }
+
+  function initCatalogue() {
+    var grid = $("#mod-grid");
+    if (!grid) return;
+
+    var searchInput = $("#mod-search");
+    var chipsWrap = $("#mod-chips");
+    var empty = $("#mod-empty");
+    var countEl = $("#mod-count");
+    var activeCategory = "All";
+
+    MODS.forEach(function (mod) { grid.appendChild(renderCard(mod)); });
+    wireCopyButtons(grid);
+    wireCardActions(grid);
+
+    var categories = ["All"];
+    MODS.forEach(function (mod) {
+      if (mod.category && categories.indexOf(mod.category) === -1) categories.push(mod.category);
+    });
+
+    categories.forEach(function (cat) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.textContent = cat;
+      chip.dataset.category = cat;
+      chip.setAttribute("aria-pressed", cat === "All" ? "true" : "false");
+      chip.addEventListener("click", function () {
+        activeCategory = cat;
+        $$(".chip", chipsWrap).forEach(function (c) {
+          c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+        });
+        applyFilters();
+      });
+      chipsWrap.appendChild(chip);
+    });
+
+    function applyFilters() {
+      var term = (searchInput && searchInput.value || "").trim().toLowerCase();
+      var shown = 0;
+      $$(".mod-card", grid).forEach(function (card) {
+        var matchesCat = activeCategory === "All" || card.dataset.category === activeCategory;
+        var matchesTerm = !term || card.dataset.search.indexOf(term) !== -1;
+        var visible = matchesCat && matchesTerm;
+        card.hidden = !visible;
+        if (visible) {
+          shown += 1;
+          card.classList.add("is-in");
+        }
+      });
+      if (empty) empty.classList.toggle("is-shown", shown === 0);
+      if (countEl) countEl.textContent = shown + (shown === 1 ? " mod" : " mods");
+    }
+
+    if (searchInput) searchInput.addEventListener("input", applyFilters);
+    applyFilters();
+  }
+
+  /* ----------------------------------------------------------------- streak */
+  function initStreak() {
+    var card = $("#streak");
+    if (!card) return;
+
+    var claimBtn = $("#streak-claim");
+    var statusEl = $("#streak-status");
+    var dotsWrap = $("#streak-dots");
+    var reward = $("#streak-reward");
+    var rewardName = $("#reward-name");
+    var rewardCode = $("#reward-code");
+    var rewardNote = $("#reward-note");
+    var rewardCopy = $("#reward-copy");
+
+    function read() {
+      try {
+        var raw = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+        if (raw && typeof raw.count === "number") return raw;
+      } catch (err) { /* ignore corrupt storage */ }
+      return { count: 0, last: null };
+    }
+
+    function write(state) {
+      try { localStorage.setItem(STREAK_KEY, JSON.stringify(state)); } catch (err) { /* private mode */ }
+    }
+
+    var state = read();
+
+    function render() {
+      var today = todayKey();
+      var gap = state.last ? dayDiff(state.last, today) : null;
+      var claimedToday = state.last === today;
+      var count = state.count || 0;
+
+      // Roll the streak forward so the dots reflect "today" even before a tap.
+      if (gap !== null && gap >= 2) {
+        count = Math.max(0, count - (gap - 1));
+        if (count > 0) {
+          count = Math.min(count, 7);
+        }
+      }
+
+      dotsWrap.innerHTML = "";
+      for (var i = 1; i <= 7; i += 1) {
+        var li = document.createElement("li");
+        li.textContent = String(i);
+        if (i <= count) li.className = "is-done";
+        if (i === 7) li.classList.add("is-last");
+        if (!claimedToday && i === count + 1) li.classList.add("is-today");
+        li.setAttribute("aria-label", i === 7 ? "Day 7 — surprise mod" : "Day " + i + (i <= count ? " done" : ""));
+        dotsWrap.appendChild(li);
+      }
+
+      if (claimedToday) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = count >= 7 ? "Surprise unlocked" : "Claimed today ✓";
+        statusEl.textContent = count >= 7
+          ? "Seven days done. Your surprise mod is below — come back tomorrow to start again."
+          : "Day " + count + " of 7 claimed. Come back tomorrow to keep it going.";
+      } else {
+        claimBtn.disabled = false;
+        claimBtn.textContent = "Claim today's tap";
+        statusEl.textContent = count === 0
+          ? "Tap once a day. Miss a day and you slip back one day."
+          : "You're on day " + count + " — one more tap today keeps it alive.";
+      }
+
+      var open = count >= 7 && SURPRISE;
+      reward.classList.toggle("is-open", !!open);
+      if (open) {
+        rewardName.textContent = SURPRISE.name;
+        rewardCode.textContent = SURPRISE.code;
+        rewardNote.textContent = SURPRISE.note;
+        rewardCopy.dataset.code = SURPRISE.code;
+        wireCopyButtons(reward);
+      }
+    }
+
+    claimBtn.addEventListener("click", function () {
+      var today = todayKey();
+      if (state.last === today) return;
+
+      if (!state.last) {
+        state.count = 1;
+      } else {
+        var gap = dayDiff(state.last, today);
+        state.count = gap === 1
+          ? Math.min((state.count || 0) + 1, 7)
+          : Math.max(1, (state.count || 1) - (gap - 1));
+      }
+      state.last = today;
+      write(state);
+      render();
+
+      if (state.count >= 7) {
+        toast("Day 7 — surprise mod unlocked");
+      } else {
+        toast("Day " + state.count + " claimed");
+      }
+    });
+
+    render();
+  }
+
+  /* ----------------------------------------------------------- reveal on scroll */
+  function initReveal() {
+    var items = $$(".reveal");
+    if (!items.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = Math.min(i % 6, 5) * 55 + "ms";
+      io.observe(el);
+    });
+  }
+
+  /* ------------------------------------------------------------------- boot */
+  function boot() {
+    initHeader();
+    initSiteLinks();
+    initCatalogue();
+    initStreak();
+    initReveal();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+
+
+  /* ------------------------------------------- request message template copy */
+  (function () {
+    var tpl = document.getElementById("request-template");
+    var btn = document.getElementById("copy-template");
+    var toastEl = document.getElementById("toast");
+    var toastTimer = null;
+    if (!tpl || !btn) return;
+
+    function toast(message) {
+      if (!toastEl) return;
+      toastEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span>';
+      toastEl.lastChild.textContent = message;
+      toastEl.classList.add("is-shown");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove("is-shown"); }, 2200);
+    }
+
+    btn.dataset.code = tpl.textContent;
+    btn.addEventListener("click", function () {
+      var text = tpl.textContent;
+      var label = btn.textContent;
+      var done = function () {
+        btn.textContent = "Copied!";
+        toast("Request template copied");
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  })();
+
+
+  /* -------------------------------------------------------------- one-page router */
+  (function () {
+    var VIEWS = { home: "view-home", request: "view-request", privacy: "view-privacy" };
+    var TITLES = {
+      home: "ADS Nitro Playz — Free Game Mods, GLB & FBX",
+      request: "Request a Mod — ADS Nitro Playz",
+      privacy: "Privacy Policy — ADS Nitro Playz"
+    };
+    var ALIASES = { mods: "home", streak: "home" };
+
+    function readHash() {
+      var raw = (location.hash || "").replace(/^#\/?/, "").split("?")[0];
+      if (!raw) return "home";
+      var low = raw.toLowerCase();
+      if (ALIASES[low]) return low;          // needs a scroll, but lives on home
+      if (low.indexOf("mod/") === 0) return raw;  // shared link to one card
+      return VIEWS[low] ? low : "home";
+    }
+
+    function render(first) {
+      var route = readHash();
+      var isMod = route.toLowerCase().indexOf("mod/") === 0;
+      var view = isMod ? "home" : (ALIASES[route] || route);
+
+      Object.keys(VIEWS).forEach(function (key) {
+        var el = document.getElementById(VIEWS[key]);
+        if (el) el.hidden = key !== view;
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll(".nav a"), function (a) {
+        var r = a.getAttribute("data-route");
+        if (r === route) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+
+      document.title = TITLES[view] || TITLES.home;
+
+      if (isMod) {
+        var slug = route.slice(4);
+        var jump = function (smooth) {
+          var card = document.getElementById("mod-" + slug);
+          if (!card) return;
+          card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+          card.classList.add("is-flash");
+          setTimeout(function () { card.classList.remove("is-flash"); }, 2400);
+        };
+        jump(!first);
+        // images and fonts shift the grid; land on the card again once they settle
+        setTimeout(function () { jump(false); }, 400);
+      } else if (ALIASES[route]) {
+        var target = document.getElementById(route);
+        if (target) target.scrollIntoView({ behavior: first ? "auto" : "smooth", block: "start" });
+      } else if (!first) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    }
+
+    window.addEventListener("hashchange", function () { render(false); });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { render(true); });
+    } else {
+      render(true);
+    }
+  })();
+
+</script>
+</body>
+</html>
