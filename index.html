@@ -2198,6 +2198,9 @@ window.SURPRISE = {
     return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
 
+  // cards with no photo of their own get this poster instead of a plain gradient
+  var SOON_IMAGE = "assets/coming-soon.jpg";
+
   function iconSvg(category) {
     var paths = ICONS[category] || ICONS.Other;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
@@ -2499,12 +2502,16 @@ window.SURPRISE = {
     art.style.background = "linear-gradient(135deg, " + (mod.colors || ["#6b3ef5", "#5ec8ff"])[0] + ", " + (mod.colors || ["#6b3ef5", "#5ec8ff"])[1] + ")";
     art.innerHTML = iconSvg(mod.category);
 
-    if (mod.image) {
+    if (mod.image || SOON_IMAGE) {
+      var artImage = mod.image || SOON_IMAGE;
       art.classList.add("has-image");
-      art.style.backgroundImage = "url('" + mod.image + "')";
+      if (!mod.image) art.classList.add("is-soon");
+      art.style.backgroundImage = "url('" + artImage + "')";
       art.style.backgroundSize = "cover";
       art.style.backgroundPosition = "center";
       var zoom = document.createElement("button");
+      if (!mod.image) zoom = null;
+      if (zoom) {
       zoom.type = "button";
       zoom.className = "art-zoom";
       zoom.dataset.slug = slug;
@@ -2513,6 +2520,7 @@ window.SURPRISE = {
         gallery.length + (gallery.length === 1 ? " photo" : " photos");
       zoom.setAttribute("aria-label", "Preview images of " + mod.name);
       art.appendChild(zoom);
+      }
     } else {
       art.setAttribute("aria-hidden", "true");
     }
