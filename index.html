@@ -1394,8 +1394,12 @@ body.no-scroll { overflow: hidden; }
 .ad-slot::before {
   content: "Advertisement";
   position: absolute;
-  top: 4px;
-  left: 8px;
+  top: 3px;
+  left: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1px 5px;
+  border-radius: 4px;
+  z-index: 2;
   font-family: var(--font-body);
   font-size: 0.56rem;
   letter-spacing: 0.16em;
@@ -1427,12 +1431,12 @@ body.no-scroll { overflow: hidden; }
     border-right: 0;
     border-bottom: 0;
     min-height: 52px;
+    height: auto;
     background: rgba(247, 244, 236, 0.97);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
-  body.has-ad-sticky { padding-bottom: 58px; }
-  body.has-ad-sticky .toast { bottom: 66px; }
+  body.has-ad-sticky .toast { bottom: 96px; }
 }
 
 /* --- subscribe gate ------------------------------------------------------ */
@@ -1798,10 +1802,6 @@ body.no-scroll { overflow: hidden; }
         <p>Try a different word, or ask us for it — we take requests.</p>
       </div>
 
-      <div class="ad-slot ad-native" aria-label="Advertisement">
-        <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/9f7a5df97d7751d7551a00643e5db031"></script>
-        <div id="container-9f7a5df97d7751d7551a00643e5db031"></div>
-      </div>
       <div class="ad-slot ad-728" aria-label="Advertisement">
         <script>
           atOptions = {
@@ -2828,6 +2828,16 @@ window.SURPRISE = {
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});
   }
 
+
+  /* ------------------------------------------------------------- ad spacing */
+  function fitStickyAd() {
+    var slot = document.querySelector(".ad-sticky");
+    if (!slot) return;
+    var visible = getComputedStyle(slot).display !== "none";
+    var h = visible ? Math.round(slot.getBoundingClientRect().height) : 0;
+    document.body.style.paddingBottom = h ? (h + 6) + "px" : "";
+  }
+
   /* ------------------------------------------------------------ site links */
   function initSiteLinks() {
     $$("[data-whatsapp]").forEach(function (el) {
@@ -3200,6 +3210,15 @@ window.SURPRISE = {
     initStreak();
     initGate();
     initReveal();
+    fitStickyAd();
+    window.addEventListener("resize", fitStickyAd);
+    window.addEventListener("load", fitStickyAd);
+    setTimeout(fitStickyAd, 1200);
+    setTimeout(fitStickyAd, 3000);
+    var stickySlot = document.querySelector(".ad-sticky");
+    if (stickySlot && "ResizeObserver" in window) {
+      new ResizeObserver(fitStickyAd).observe(stickySlot);
+    }
   }
 
   if (document.readyState === "loading") {
