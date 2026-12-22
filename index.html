@@ -1933,11 +1933,15 @@ body.no-scroll { overflow: hidden; }
               <span><strong>Ek revision free</strong> — chhoti changes usi order mein ho jayengi.</span>
             </li>
           </ul>
-          <a class="btn btn-primary" href="#" data-whatsapp target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.93-4.4-.15-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
-            WhatsApp par order bhejo
+          <a class="btn btn-primary" href="#" data-telegram target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 2.8 11.5c-1 .4-1 1.8.1 2.1l4.6 1.5 1.8 5.5c.2.6 1 .8 1.4.3l2.5-2.6 4.6 3.4c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.7-1.6-1.6-1.3Z"/><path d="M8.5 14.9 18.6 7.3l-7.6 8.6-.3 3.2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/></svg>
+            Telegram par order bhejo
           </a>
-          <p style="margin-top:14px;font-size:0.86rem">Order WhatsApp channel se jaate hain, isliye reply bhi wahin milega.</p>
+          <a class="btn btn-ghost" href="#" data-whatsapp target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.93-4.4-.15-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+            WhatsApp par bhi bhej sakte ho
+          </a>
+          <p style="margin-top:14px;font-size:0.86rem">Custom orders Telegram group mein lete hain — wahan reference photo bhejna aur quote lena dono aasan hai.</p>
         </div>
 
         <div class="request-card reveal">
@@ -2163,6 +2167,7 @@ window.SITE = {
   youtube: "https://youtube.com/@adsnitro?si=WnMmbO_Bzn5OB5LO",
   instagram: "https://www.instagram.com/ads_nitro_playz?gwpx=MTB3aDM4ZGV4djdmNg==",
   facebook: "https://www.facebook.com/share/1GokJiAsKv/",
+  telegram: "https://t.me/adsnitro_orders",
   whatsappLabel: "Join the WhatsApp channel",
   requestEmail: "hello@adsnitroplayz.com"
 };
@@ -2917,6 +2922,9 @@ window.SURPRISE = {
     });
     $$("[data-facebook]").forEach(function (el) {
       if (SITE.facebook) el.setAttribute("href", SITE.facebook);
+    });
+    $$("[data-telegram]").forEach(function (el) {
+      if (SITE.telegram) el.setAttribute("href", SITE.telegram);
     });
     $$("[data-site-name]").forEach(function (el) { el.textContent = SITE.name || "ADS Nitro Playz"; });
     $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
