@@ -1378,6 +1378,63 @@ body.no-scroll { overflow: hidden; }
 .lb-actions button { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .lb-actions a[hidden] { display: none; }
 
+/* --- ad slots ------------------------------------------------------------ */
+.ad-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 22px auto;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ad-slot::before {
+  content: "Advertisement";
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.ad-slot iframe { border: 0; display: block; }
+
+.ad-300 { min-height: 250px; max-width: 320px; }
+.ad-native { min-height: 120px; }
+.ad-728 { min-height: 90px; max-width: 750px; display: none; }
+.ad-sticky { display: none; }
+
+@media (min-width: 861px) {
+  .ad-728 { display: flex; }
+}
+
+@media (max-width: 860px) {
+  .ad-sticky {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    margin: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    min-height: 52px;
+    background: rgba(247, 244, 236, 0.97);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  body.has-ad-sticky { padding-bottom: 58px; }
+  body.has-ad-sticky .toast { bottom: 66px; }
+}
+
 /* --- subscribe gate ------------------------------------------------------ */
 .gate {
   position: fixed;
@@ -1538,7 +1595,7 @@ body.no-scroll { overflow: hidden; }
 #mods, #streak { scroll-margin-top: 96px; }
 </style>
 </head>
-<body>
+<body class="has-ad-sticky">
 <!--
   ===========================================================================
   ADS NITRO PLAYZ — one-file site (home / request / privacy, hash-routed)
@@ -1721,11 +1778,41 @@ body.no-scroll { overflow: hidden; }
       <div class="chips" id="mod-chips" role="group" aria-label="Filter by category"></div>
       <div class="chips chips-type" id="type-chips" role="group" aria-label="Filter by file type"></div>
 
+      <div class="ad-slot ad-300" aria-label="Advertisement">
+        <script>
+          atOptions = {
+            'key' : 'cdef6698523d1d438712c31e1ae674a1',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bellnewyork.org/22/cdef6698523d1d438712c31e1ae674a1"></script>
+      </div>
+
       <div class="mod-grid" id="mod-grid"></div>
 
       <div class="empty" id="mod-empty">
         <strong>Nothing matched that</strong>
         <p>Try a different word, or ask us for it — we take requests.</p>
+      </div>
+
+      <div class="ad-slot ad-native" aria-label="Advertisement">
+        <script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/9f7a5df97d7751d7551a00643e5db031"></script>
+        <div id="container-9f7a5df97d7751d7551a00643e5db031"></div>
+      </div>
+      <div class="ad-slot ad-728" aria-label="Advertisement">
+        <script>
+          atOptions = {
+            'key' : '22b7c6f19539d7f18a2d1fa735a60097',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bellnewyork.org/22/22b7c6f19539d7f18a2d1fa735a60097"></script>
       </div>
     </section>
 
@@ -1973,6 +2060,19 @@ Use: personal / public build</div>
     </div>
   </div>
 </footer>
+
+<div class="ad-slot ad-sticky" aria-label="Advertisement">
+    <script>
+      atOptions = {
+        'key' : 'bc1a212feb1354dd8d4d1064275cab74',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bellnewyork.org/22/bc1a212feb1354dd8d4d1064275cab74"></script>
+  </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
