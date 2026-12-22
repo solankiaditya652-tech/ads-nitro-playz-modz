@@ -1361,6 +1361,62 @@ body.no-scroll { overflow: hidden; }
 .lb-actions button { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .lb-actions a[hidden] { display: none; }
 
+/* --- subscribe gate ------------------------------------------------------ */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(6, 10, 24, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: pop 0.22s ease;
+}
+.gate[hidden] { display: none; }
+.gate-card {
+  position: relative;
+  width: min(420px, 100%);
+  background: #fff;
+  border-radius: 26px;
+  padding: 30px 26px 26px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.gate-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-image: var(--logo, none);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.5), 0 0 0 6px rgba(201, 162, 39, 0.1);
+}
+.gate-card h3 { font-size: 1.28rem; }
+.gate-card p { font-size: 0.88rem; color: var(--ink-3); }
+.gate-card .btn { width: 100%; }
+.gate-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream-2);
+  color: var(--ink-3);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.gate-close:hover { background: var(--gold-soft); color: var(--gold-ink); }
+.gate-note { font-size: 0.74rem; color: var(--ink-4); }
+.gate-continue[disabled] { opacity: 0.5; cursor: not-allowed; }
+
 /* --- reveal on scroll ---------------------------------------------------- */
 .reveal {
   opacity: 0;
@@ -2435,6 +2491,130 @@ window.SURPRISE = {
     });
   }
 
+
+  /* ------------------------------------------------- download gate (subscribe) */
+  var UNLOCK_KEY = "adsnitro.unlock.v1";
+  var UNLOCK_HOURS = 12;
+  var gateEl = null;
+  var gateTimer = null;
+  var pendingHref = null;
+
+  function isUnlocked() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(UNLOCK_KEY) || "null");
+      return !!(raw && raw.until && raw.until > Date.now());
+    } catch (err) { return false; }
+  }
+
+  function markUnlocked() {
+    try {
+      localStorage.setItem(UNLOCK_KEY, JSON.stringify({ until: Date.now() + UNLOCK_HOURS * 3600 * 1000 }));
+    } catch (err) { /* private mode */ }
+  }
+
+  function buildGate() {
+    if (gateEl) return gateEl;
+    var el = document.createElement("div");
+    el.className = "gate";
+    el.id = "gate";
+    el.hidden = true;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-labelledby", "gate-title");
+    el.innerHTML =
+      '<div class="gate-card">' +
+        '<button class="gate-close" type="button" aria-label="Close">&times;</button>' +
+        '<span class="gate-logo" aria-hidden="true"></span>' +
+        '<h3 id="gate-title">Subscribe karke download karo</h3>' +
+        '<p>Channel subscribe karo, phir download button khul jayega. Ek baar subscribe karne ke baad ' + UNLOCK_HOURS + ' ghante tak dobara nahi poochhega.</p>' +
+        '<a class="btn btn-accent gate-sub" href="#" target="_blank" rel="noopener" data-youtube>' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16.9 4.1 12 4.1 12 4.1s-4.9 0-6.7.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S2.2 8.8 2.2 10.5v1.6c0 1.6.2 3.3.2 3.3s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.2 6.6.2 6.6.2s4.9 0 6.7-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3ZM9.9 14.6V8.9l6.1 2.9-6.1 2.8Z"/></svg>' +
+          'Subscribe on YouTube' +
+        '</a>' +
+        '<button class="btn btn-primary gate-continue" type="button" disabled>Continue to download</button>' +
+        '<span class="gate-note">Subscribe ke baad button khud khul jayega</span>' +
+      '</div>';
+    document.body.appendChild(el);
+
+    var subLink = el.querySelector(".gate-sub");
+    if (SITE.youtube) subLink.setAttribute("href", SITE.youtube);
+
+    el.querySelector(".gate-close").addEventListener("click", closeGate);
+    el.addEventListener("click", function (e) { if (e.target === el) closeGate(); });
+
+    el.querySelector(".gate-sub").addEventListener("click", function () {
+      var btn = el.querySelector(".gate-continue");
+      var note = el.querySelector(".gate-note");
+      var left = 8;
+      btn.disabled = true;
+      note.textContent = "Wait " + left + "s…";
+      clearInterval(gateTimer);
+      gateTimer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(gateTimer);
+          btn.disabled = false;
+          btn.textContent = "Continue to download";
+          note.textContent = "Ab download khul gaya";
+        } else {
+          note.textContent = "Wait " + left + "s…";
+        }
+      }, 1000);
+    });
+
+    el.querySelector(".gate-continue").addEventListener("click", function () {
+      markUnlocked();
+      var href = pendingHref;
+      closeGate();
+      toast("Unlocked — download shuru");
+      if (href) {
+        var a = document.createElement("a");
+        a.href = href;
+        a.rel = "noopener";
+        a.download = "";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!el.hidden && e.key === "Escape") closeGate();
+    });
+
+    gateEl = el;
+    return el;
+  }
+
+  function openGate(href) {
+    buildGate();
+    pendingHref = href;
+    var el = gateEl;
+    el.hidden = false;
+    document.body.classList.add("no-scroll");
+    var btn = el.querySelector(".gate-continue");
+    btn.disabled = true;
+    el.querySelector(".gate-note").textContent = "Subscribe ke baad button khud khul jayega";
+    setTimeout(function () { el.querySelector(".gate-close").focus(); }, 30);
+  }
+
+  function closeGate() {
+    if (!gateEl) return;
+    clearInterval(gateTimer);
+    gateEl.hidden = true;
+    document.body.classList.remove("no-scroll");
+  }
+
+  function initGate() {
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest ? e.target.closest("a.dl-btn, a.lb-dl") : null;
+      if (!link) return;
+      if (isUnlocked()) return;
+      e.preventDefault();
+      openGate(link.getAttribute("href"));
+    }, true);
+  }
+
   /* ---------------------------------------------------------------- header */
   function initHeader() {
     var header = $(".site-header");
@@ -2830,6 +3010,7 @@ window.SURPRISE = {
     initSiteLinks();
     initCatalogue();
     initStreak();
+    initGate();
     initReveal();
   }
 
