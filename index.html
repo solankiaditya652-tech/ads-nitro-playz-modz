@@ -1672,6 +1672,10 @@ body.no-scroll { overflow: hidden; }
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
             </a>
             <a class="btn btn-ghost" href="#/request">Can't find it? Ask us</a>
+            <a class="btn btn-accent" href="#/order">
+              Custom 3D model order
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8"/></svg>
+            </a>
           </div>
           <div class="hero-stats">
             <div><strong>Free</strong><span>Every code</span></div>
@@ -1897,6 +1901,67 @@ body.no-scroll { overflow: hidden; }
 
   </div>
 
+  <!-- ========================== VIEW: CUSTOM ORDER ====================== -->
+  <div class="view" id="view-order" hidden>
+
+    <section class="wrap page-head">
+      <span class="eyebrow"><span class="dot"></span>Made to order</span>
+      <h1>Custom 3D model order</h1>
+      <p>Apna character, vehicle, prop ya map banwao — game-ready GLB, FBX ya ITAMOD format mein. Reference photo aur detail bhejo, hum banake de denge.</p>
+    </section>
+
+    <section class="wrap section" style="padding-top:26px">
+      <div class="request-grid">
+
+        <div class="request-card reveal">
+          <h2>Kaise kaam karta hai</h2>
+          <ul class="checklist">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Details bhejo</strong> — model kya hai, kis game ke liye, format aur reference photo.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Quote aur timeline</strong> — size aur detail dekh kar price aur delivery time batayenge.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Model + files</strong> — preview dikha kar final GLB/FBX aur source files de denge.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Ek revision free</strong> — chhoti changes usi order mein ho jayengi.</span>
+            </li>
+          </ul>
+          <a class="btn btn-primary" href="#" data-whatsapp target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.79-4.2-4.93-4.4-.15-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.93.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+            WhatsApp par order bhejo
+          </a>
+          <p style="margin-top:14px;font-size:0.86rem">Order WhatsApp channel se jaate hain, isliye reply bhi wahin milega.</p>
+        </div>
+
+        <div class="request-card reveal">
+          <h2>Order template</h2>
+          <p>Ye copy karke bhar do — jitni detail doge, quote utna sahi aayega.</p>
+          <div class="template" id="order-template">Model: (character / vehicle / prop / map)
+Game + version: 
+Format: GLB / FBX / ITAMOD
+Reference: (photo ya link)
+Poly budget: (low / medium / high)
+Use: personal / public build
+Deadline: </div>
+          <button class="btn btn-accent" type="button" id="copy-order">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a3 3 0 0 0-3 3v6.5A2.5 2.5 0 0 0 5.5 15"/></svg>
+            Copy the template
+          </button>
+          <p style="margin-top:22px;font-size:0.88rem">Free mods ki tarah custom models free nahi hote — price model ki detail par depend karta hai. Chhote props se shuru karna sabse sasta rehta hai.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
   <!-- ========================== VIEW: REQUEST =========================== -->
   <div class="view" id="view-request" hidden>
 
@@ -2050,13 +2115,14 @@ Use: personal / public build</div>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.87.24-1.46 1.5-1.46h1.6V4.44c-.28-.04-1.24-.12-2.36-.12-2.34 0-3.94 1.43-3.94 4.05v2.03H7.6v3h2.8V21h3.2Z"/></svg>
           <span>Facebook</span>
         </a>
+        <a href="#/order">Custom 3D model order</a>
         <a href="#/request">Send a request</a>
         <a href="#/streak">Daily reward</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> <span data-site-name>ADS Nitro Playz</span>. Mods are shared for personal use. Sample catalogue — edit the <code>MODS</code> list in this file, and drop download files into the <code>modModels/</code> folder.</span>
-      <span class="stamp" data-build>v1.6 · build 2026-12-20</span>
+      <span class="stamp" data-build>v1.7 · build 2026-12-22</span>
     </div>
   </div>
 </footer>
@@ -2379,7 +2445,7 @@ window.SURPRISE = {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
   }
 
-  var BUILD = "v1.6 · build 2026-12-20";
+  var BUILD = "v1.7 · build 2026-12-22";
   var STREAK_KEY = "adsnitro.streak.v1";
 
   /* ------------------------------------------------------------------ utils */
@@ -3231,8 +3297,13 @@ window.SURPRISE = {
 
   /* ------------------------------------------- request message template copy */
   (function () {
-    var tpl = document.getElementById("request-template");
-    var btn = document.getElementById("copy-template");
+    var pairs = [["request-template", "copy-template", "Request template copied"],
+                 ["order-template", "copy-order", "Order template copied"]];
+    pairs.forEach(function (pair) { wireTemplate(pair[0], pair[1], pair[2]); });
+
+    function wireTemplate(tplId, btnId, toastMsg) {
+    var tpl = document.getElementById(tplId);
+    var btn = document.getElementById(btnId);
     var toastEl = document.getElementById("toast");
     var toastTimer = null;
     if (!tpl || !btn) return;
@@ -3252,7 +3323,7 @@ window.SURPRISE = {
       var label = btn.textContent;
       var done = function () {
         btn.textContent = "Copied!";
-        toast("Request template copied");
+        toast(toastMsg || "Template copied");
         setTimeout(function () { btn.textContent = label; }, 1600);
       };
       if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
@@ -3275,15 +3346,17 @@ window.SURPRISE = {
         done();
       }
     });
+    }
   })();
 
 
   /* -------------------------------------------------------------- one-page router */
   (function () {
-    var VIEWS = { home: "view-home", how: "view-how", request: "view-request", privacy: "view-privacy" };
+    var VIEWS = { home: "view-home", how: "view-how", order: "view-order", request: "view-request", privacy: "view-privacy" };
     var TITLES = {
       home: "ADS Nitro Playz — Free Game Mods, GLB & FBX",
       how: "How to Use — ADS Nitro Playz",
+      order: "Custom 3D Model Order — ADS Nitro Playz",
       request: "Request a Mod — ADS Nitro Playz",
       privacy: "Privacy Policy — ADS Nitro Playz"
     };
