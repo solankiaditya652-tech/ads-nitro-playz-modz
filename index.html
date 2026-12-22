@@ -2376,7 +2376,7 @@ window.SURPRISE = {
     el.querySelector(".lb-prev").addEventListener("click", function () { stepLightbox(-1); });
     el.querySelector(".lb-next").addEventListener("click", function () { stepLightbox(1); });
     el.addEventListener("click", function (e) { if (e.target === el) closeLightbox(); });
-    el.querySelector(".lb-share").addEventListener("click", function () { shareMod(lbState.mod); });
+    el.querySelector(".lb-share").addEventListener("click", function () { gateShare(lbState.mod); });
     document.addEventListener("keydown", function (e) {
       if (el.hidden) return;
       if (e.key === "Escape") closeLightbox();
@@ -2472,8 +2472,10 @@ window.SURPRISE = {
     });
   }
 
+  var modMap = {};
+
   function wireCardActions(root) {
-    var map = {};
+    var map = modMap;
     MODS.forEach(function (mod) { map[mod.slug || slugify(mod.name)] = mod; });
 
     $$(".art-zoom", root).forEach(function (btn) {
@@ -2487,28 +2489,48 @@ window.SURPRISE = {
     $$(".share-btn", root).forEach(function (btn) {
       if (btn.dataset.wired) return;
       btn.dataset.wired = "1";
-      btn.addEventListener("click", function () { shareMod(map[btn.dataset.slug]); });
+      btn.addEventListener("click", function () { gateShare(map[btn.dataset.slug]); });
     });
   }
 
 
-  /* ------------------------------------------------- download gate (subscribe) */
-  var UNLOCK_KEY = "adsnitro.unlock.v1";
-  var UNLOCK_HOURS = 12;
+  /* ------------------------------------------- follow gates (subscribe / insta) */
+  var GATE_HOURS = 12;
   var gateEl = null;
   var gateTimer = null;
-  var pendingHref = null;
+  var gateDone = null;
+  var gateKind = null;
 
-  function isUnlocked() {
+  var GATE_TEXT = {
+    yt: {
+      title: "Subscribe karke download karo",
+      body: "Channel subscribe karo, phir download button khul jayega. Ek baar karne ke baad " + GATE_HOURS + " ghante tak dobara nahi poochhega.",
+      cta: "Subscribe on YouTube",
+      icon: "yt"
+    },
+    ig: {
+      title: "Instagram follow karke share karo",
+      body: "Share link nikalne se pehle humara Instagram page follow karo. Ek baar karne ke baad " + GATE_HOURS + " ghante tak dobara nahi poochhega.",
+      cta: "Follow on Instagram",
+      icon: "ig"
+    }
+  };
+
+  var ICON_YT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16.9 4.1 12 4.1 12 4.1s-4.9 0-6.7.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S2.2 8.8 2.2 10.5v1.6c0 1.6.2 3.3.2 3.3s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.2 6.6.2 6.6.2s4.9 0 6.7-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3ZM9.9 14.6V8.9l6.1 2.9-6.1 2.8Z"/></svg>';
+  var ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>';
+
+  function gateKey(kind) { return "adsnitro.unlock." + kind + ".v2"; }
+
+  function isUnlocked(kind) {
     try {
-      var raw = JSON.parse(localStorage.getItem(UNLOCK_KEY) || "null");
+      var raw = JSON.parse(localStorage.getItem(gateKey(kind)) || "null");
       return !!(raw && raw.until && raw.until > Date.now());
     } catch (err) { return false; }
   }
 
-  function markUnlocked() {
+  function markUnlocked(kind) {
     try {
-      localStorage.setItem(UNLOCK_KEY, JSON.stringify({ until: Date.now() + UNLOCK_HOURS * 3600 * 1000 }));
+      localStorage.setItem(gateKey(kind), JSON.stringify({ until: Date.now() + GATE_HOURS * 3600 * 1000 }));
     } catch (err) { /* private mode */ }
   }
 
@@ -2525,19 +2547,13 @@ window.SURPRISE = {
       '<div class="gate-card">' +
         '<button class="gate-close" type="button" aria-label="Close">&times;</button>' +
         '<span class="gate-logo" aria-hidden="true"></span>' +
-        '<h3 id="gate-title">Subscribe karke download karo</h3>' +
-        '<p>Channel subscribe karo, phir download button khul jayega. Ek baar subscribe karne ke baad ' + UNLOCK_HOURS + ' ghante tak dobara nahi poochhega.</p>' +
-        '<a class="btn btn-accent gate-sub" href="#" target="_blank" rel="noopener" data-youtube>' +
-          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16.9 4.1 12 4.1 12 4.1s-4.9 0-6.7.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2-.8 2S2.2 8.8 2.2 10.5v1.6c0 1.6.2 3.3.2 3.3s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.2 6.6.2 6.6.2s4.9 0 6.7-.2c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.6c0-1.7-.2-3.3-.2-3.3ZM9.9 14.6V8.9l6.1 2.9-6.1 2.8Z"/></svg>' +
-          'Subscribe on YouTube' +
-        '</a>' +
-        '<button class="btn btn-primary gate-continue" type="button" disabled>Continue to download</button>' +
-        '<span class="gate-note">Subscribe ke baad button khud khul jayega</span>' +
+        '<h3 id="gate-title"></h3>' +
+        '<p class="gate-body"></p>' +
+        '<a class="btn btn-accent gate-sub" href="#" target="_blank" rel="noopener"><span class="gate-ico"></span><span class="gate-cta"></span></a>' +
+        '<button class="btn btn-primary gate-continue" type="button" disabled>Continue</button>' +
+        '<span class="gate-note"></span>' +
       '</div>';
     document.body.appendChild(el);
-
-    var subLink = el.querySelector(".gate-sub");
-    if (SITE.youtube) subLink.setAttribute("href", SITE.youtube);
 
     el.querySelector(".gate-close").addEventListener("click", closeGate);
     el.addEventListener("click", function (e) { if (e.target === el) closeGate(); });
@@ -2554,8 +2570,7 @@ window.SURPRISE = {
         if (left <= 0) {
           clearInterval(gateTimer);
           btn.disabled = false;
-          btn.textContent = "Continue to download";
-          note.textContent = "Ab download khul gaya";
+          note.textContent = "Ab aage badh sakte ho";
         } else {
           note.textContent = "Wait " + left + "s…";
         }
@@ -2563,19 +2578,10 @@ window.SURPRISE = {
     });
 
     el.querySelector(".gate-continue").addEventListener("click", function () {
-      markUnlocked();
-      var href = pendingHref;
+      markUnlocked(gateKind);
+      var done = gateDone;
       closeGate();
-      toast("Unlocked — download shuru");
-      if (href) {
-        var a = document.createElement("a");
-        a.href = href;
-        a.rel = "noopener";
-        a.download = "";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }
+      if (typeof done === "function") done();
     });
 
     document.addEventListener("keydown", function (e) {
@@ -2586,15 +2592,29 @@ window.SURPRISE = {
     return el;
   }
 
-  function openGate(href) {
+  function openGate(kind, onDone) {
     buildGate();
-    pendingHref = href;
+    var cfg = GATE_TEXT[kind] || GATE_TEXT.yt;
     var el = gateEl;
-    el.hidden = false;
-    document.body.classList.add("no-scroll");
+    gateKind = kind;
+    gateDone = onDone;
+
+    el.querySelector("#gate-title").textContent = cfg.title;
+    el.querySelector(".gate-body").textContent = cfg.body;
+    el.querySelector(".gate-ico").innerHTML = cfg.icon === "ig" ? ICON_IG : ICON_YT;
+    el.querySelector(".gate-cta").textContent = cfg.cta;
+
+    var sub = el.querySelector(".gate-sub");
+    var link = kind === "ig" ? SITE.instagram : SITE.youtube;
+    if (link) sub.setAttribute("href", link);
+
     var btn = el.querySelector(".gate-continue");
     btn.disabled = true;
-    el.querySelector(".gate-note").textContent = "Subscribe ke baad button khud khul jayega";
+    btn.textContent = kind === "ig" ? "Continue to share" : "Continue to download";
+    el.querySelector(".gate-note").textContent = "Follow ke baad button khud khul jayega";
+
+    el.hidden = false;
+    document.body.classList.add("no-scroll");
     setTimeout(function () { el.querySelector(".gate-close").focus(); }, 30);
   }
 
@@ -2605,13 +2625,48 @@ window.SURPRISE = {
     document.body.classList.remove("no-scroll");
   }
 
+  function downloadNow(href) {
+    if (!href) return;
+    var a = document.createElement("a");
+    a.href = href;
+    a.rel = "noopener";
+    a.download = "";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function gateDownload(href) {
+    if (isUnlocked("yt")) { downloadNow(href); return; }
+    openGate("yt", function () {
+      toast("Unlocked — download shuru");
+      downloadNow(href);
+    });
+  }
+
+  function gateShare(mod) {
+    if (isUnlocked("ig")) { shareMod(mod); return; }
+    openGate("ig", function () { shareMod(mod); });
+  }
+
   function initGate() {
     document.addEventListener("click", function (e) {
-      var link = e.target.closest ? e.target.closest("a.dl-btn, a.lb-dl") : null;
-      if (!link) return;
-      if (isUnlocked()) return;
-      e.preventDefault();
-      openGate(link.getAttribute("href"));
+      if (!e.target.closest) return;
+      var dl = e.target.closest("a.dl-btn, a.lb-dl");
+      if (dl) {
+        if (isUnlocked("yt")) return;
+        e.preventDefault();
+        gateDownload(dl.getAttribute("href"));
+        return;
+      }
+      var share = e.target.closest(".share-btn, .lb-share");
+      if (share) {
+        if (isUnlocked("ig")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var slug = share.dataset.slug;
+        gateShare(slug && modMap[slug] ? modMap[slug] : lbState.mod);
+      }
     }, true);
   }
 
