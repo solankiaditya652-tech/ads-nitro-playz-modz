@@ -884,6 +884,25 @@ button { font: inherit; }
   border-radius: 7px;
   box-shadow: 0 2px 0 #8a6c14, 0 6px 14px -8px rgba(10, 16, 36, 0.6);
 }
+.mod-lock {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(10, 16, 36, 0.86);
+  color: #f4f1e8;
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+.mod-lock svg { width: 11px; height: 11px; }
+
 .mod-format {
   position: absolute;
   top: 10px;
@@ -1493,6 +1512,23 @@ body.no-scroll { overflow: hidden; }
 }
 .gate-close:hover { background: var(--gold-soft); color: var(--gold-ink); }
 .gate-note { font-size: 0.74rem; color: var(--ink-4); }
+.lock-input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--cream-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+.lock-input:focus {
+  outline: none;
+  border-color: rgba(201, 162, 39, 0.7);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.14);
+}
 .gate-continue[disabled] { opacity: 0.5; cursor: not-allowed; }
 
 /* --- reveal on scroll ---------------------------------------------------- */
@@ -2253,6 +2289,8 @@ window.MODS = [
     tags: ["ibd3d", "rgs", "menu", "drive", "folder", "pack"],
     file: "https://drive.google.com/drive/folders/12ZRrze1-sxtf-C4DtOoS0iunlfZF2UR9",
     cta: "Open folder",
+    locked: true,
+    passHash: "30815a394b92d80589fc690f82d817e064c9c384d3ab3b0815afd5836f77a9b6",
     image: "modModels/ibd3d-rgs-menu.jpg",
     new: true
   },
@@ -2837,11 +2875,129 @@ window.SURPRISE = {
     openGate("ig", function () { shareMod(mod); });
   }
 
+
+  /* ------------------------------------------------- locked folders (password) */
+  var LOCK_KEY = "adsnitro.lock.";
+  var LOCK_DAYS = 7;
+  var lockEl = null;
+  var lockMod = null;
+
+  function lockId(mod) { return LOCK_KEY + (mod.slug || slugify(mod.name)); }
+
+  function isUnlockedFolder(mod) {
+    try {
+      var raw = JSON.parse(localStorage.getItem(lockId(mod)) || "null");
+      return !!(raw && raw.until && raw.until > Date.now());
+    } catch (err) { return false; }
+  }
+
+  function markFolderUnlocked(mod) {
+    try {
+      localStorage.setItem(lockId(mod), JSON.stringify({ until: Date.now() + LOCK_DAYS * 86400000 }));
+    } catch (err) { /* private mode */ }
+  }
+
+  function sha256(text) {
+    if (window.crypto && window.crypto.subtle) {
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+      });
+    }
+    return Promise.reject(new Error("no crypto"));
+  }
+
+  function buildLock() {
+    if (lockEl) return lockEl;
+    var el = document.createElement("div");
+    el.className = "gate";
+    el.id = "lock-modal";
+    el.hidden = true;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-labelledby", "lock-title");
+    el.innerHTML =
+      '<div class="gate-card">' +
+        '<button class="gate-close" type="button" aria-label="Close">&times;</button>' +
+        '<span class="gate-logo" aria-hidden="true"></span>' +
+        '<h3 id="lock-title">Locked folder</h3>' +
+        '<p class="lock-body">Password daalo, folder khul jayega.</p>' +
+        '<input class="lock-input" type="password" placeholder="Password" autocomplete="off" spellcheck="false">' +
+        '<button class="btn btn-primary lock-submit" type="button">Unlock folder</button>' +
+        '<span class="gate-note"></span>' +
+      '</div>';
+    document.body.appendChild(el);
+
+    var input = el.querySelector(".lock-input");
+    var note = el.querySelector(".gate-note");
+
+    function attempt() {
+      var value = input.value.trim();
+      if (!value) { note.textContent = "Password khaali hai"; return; }
+      note.textContent = "Check kar rahe hain…";
+      sha256(value).then(function (hash) {
+        if (hash === lockMod.passHash) {
+          markFolderUnlocked(lockMod);
+          var url = lockMod.file;
+          closeLock();
+          toast("Unlocked — folder khul raha hai");
+          pushEvent("folder_unlock", { mod: lockMod.name });
+          if (url) window.open(url, "_blank", "noopener");
+        } else {
+          note.textContent = "Galat password";
+          input.value = "";
+          input.focus();
+          pushEvent("folder_unlock_fail", { mod: lockMod.name });
+        }
+      }).catch(function () {
+        note.textContent = "Browser support nahi kar raha";
+      });
+    }
+
+    el.querySelector(".lock-submit").addEventListener("click", attempt);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") attempt(); });
+    el.querySelector(".gate-close").addEventListener("click", closeLock);
+    el.addEventListener("click", function (e) { if (e.target === el) closeLock(); });
+    document.addEventListener("keydown", function (e) { if (!el.hidden && e.key === "Escape") closeLock(); });
+
+    lockEl = el;
+    return el;
+  }
+
+  function openLock(mod) {
+    buildLock();
+    lockMod = mod;
+    lockEl.querySelector(".lock-body").textContent = mod.name + " ke liye password daalo.";
+    lockEl.querySelector(".lock-input").value = "";
+    lockEl.querySelector(".gate-note").textContent = "";
+    lockEl.hidden = false;
+    document.body.classList.add("no-scroll");
+    setTimeout(function () { lockEl.querySelector(".lock-input").focus(); }, 40);
+  }
+
+  function closeLock() {
+    if (!lockEl) return;
+    lockEl.hidden = true;
+    document.body.classList.remove("no-scroll");
+  }
+
   function initGate() {
     document.addEventListener("click", function (e) {
       if (!e.target.closest) return;
       var dl = e.target.closest("a.dl-btn, a.lb-dl");
       if (dl) {
+        var dlSlug = dl.dataset.slug;
+        var dlMod = dlSlug && modMap[dlSlug];
+        if (dlMod && dlMod.locked) {
+          e.preventDefault();
+          if (isUnlockedFolder(dlMod)) {
+            window.open(dlMod.file, "_blank", "noopener");
+          } else {
+            openLock(dlMod);
+          }
+          return;
+        }
         if (isUnlocked("yt")) return;
         e.preventDefault();
         gateDownload(dl.getAttribute("href"));
@@ -2978,6 +3134,13 @@ window.SURPRISE = {
       art.appendChild(fresh);
     }
 
+    if (mod.locked) {
+      var lockPill = document.createElement("span");
+      lockPill.className = "mod-lock";
+      lockPill.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>LOCKED';
+      art.appendChild(lockPill);
+    }
+
     var fmt = document.createElement("span");
     fmt.className = "mod-format";
     fmt.textContent = mod.format || "GLB";
@@ -3039,6 +3202,7 @@ window.SURPRISE = {
       dl.querySelector("span").textContent =
         mod.cta || ("Download" + (mod.size ? " · " + mod.size : ""));
       dl.setAttribute("aria-label", (mod.cta ? mod.cta + ": " : "Download ") + mod.name);
+      dl.dataset.slug = slug;
       actions.appendChild(dl);
     }
 
