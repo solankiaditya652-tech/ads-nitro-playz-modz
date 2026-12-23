@@ -2285,7 +2285,7 @@ window.MODS = [
     category: "IBD3D RGS Menu",
     format: "DRIVE",
     colors: ["#1a1207", "#f0a52b"],
-    note: "Poora RGS Menu pack ek hi Drive folder mein. Open folder dabao, Google Drive khulega — wahan se sab files download kar lo.",
+    note: "Poora RGS Menu pack ek hi Drive folder mein. 3 step: subscribe → follow → password. Uske baad folder khulta hai.",
     tags: ["ibd3d", "rgs", "menu", "drive", "folder", "pack"],
     file: "https://drive.google.com/drive/folders/12ZRrze1-sxtf-C4DtOoS0iunlfZF2UR9",
     cta: "Open folder",
@@ -2817,7 +2817,7 @@ window.SURPRISE = {
     return el;
   }
 
-  function openGate(kind, onDone) {
+  function openGate(kind, onDone, prefix) {
     buildGate();
     var cfg = GATE_TEXT[kind] || GATE_TEXT.yt;
     var el = gateEl;
@@ -2825,7 +2825,7 @@ window.SURPRISE = {
     gateDone = onDone;
 
     el.querySelector("#gate-title").textContent = cfg.title;
-    el.querySelector(".gate-body").textContent = cfg.body;
+    el.querySelector(".gate-body").textContent = (prefix ? prefix + " — " : "") + cfg.body;
     el.querySelector(".gate-ico").innerHTML = cfg.icon === "ig" ? ICON_IG : ICON_YT;
     el.querySelector(".gate-cta").textContent = cfg.cta;
 
@@ -2965,10 +2965,11 @@ window.SURPRISE = {
     return el;
   }
 
-  function openLock(mod) {
+  function openLock(mod, stepLabel) {
     buildLock();
     lockMod = mod;
-    lockEl.querySelector(".lock-body").textContent = mod.name + " ke liye password daalo.";
+    lockEl.querySelector(".lock-body").textContent =
+      (stepLabel ? stepLabel + " — " : "") + mod.name + " ka password daalo.";
     lockEl.querySelector(".lock-input").value = "";
     lockEl.querySelector(".gate-note").textContent = "";
     lockEl.hidden = false;
@@ -2982,6 +2983,25 @@ window.SURPRISE = {
     document.body.classList.remove("no-scroll");
   }
 
+
+  // locked folders walk through all three gates, in order
+  function beginLockedFlow(mod) {
+    if (!isUnlocked("yt")) {
+      openGate("yt", function () { beginLockedFlow(mod); }, "Step 1 of 3");
+      return;
+    }
+    if (!isUnlocked("ig")) {
+      openGate("ig", function () { beginLockedFlow(mod); }, "Step 2 of 3");
+      return;
+    }
+    if (!isUnlockedFolder(mod)) {
+      openLock(mod, "Step 3 of 3");
+      return;
+    }
+    pushEvent("folder_open", { mod: mod.name });
+    window.open(mod.file, "_blank", "noopener");
+  }
+
   function initGate() {
     document.addEventListener("click", function (e) {
       if (!e.target.closest) return;
@@ -2991,11 +3011,7 @@ window.SURPRISE = {
         var dlMod = dlSlug && modMap[dlSlug];
         if (dlMod && dlMod.locked) {
           e.preventDefault();
-          if (isUnlockedFolder(dlMod)) {
-            window.open(dlMod.file, "_blank", "noopener");
-          } else {
-            openLock(dlMod);
-          }
+          beginLockedFlow(dlMod);
           return;
         }
         if (isUnlocked("yt")) return;
